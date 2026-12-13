@@ -1,66 +1,44 @@
 {
-  "reviewed": "2026-10-25",
-  "curriculumVersion": "4.2",
+  "reviewed": "2026-12-13",
+  "curriculumVersion": "5.0",
   "counts": {
-    "paths": 17,
-    "lessons": 106,
-    "questions": 954,
-    "teachingCards": 401,
-    "dictionaryTerms": 93,
+    "chapters": 18,
+    "lessons": 115,
+    "questions": 1035,
+    "teachingCards": 437,
+    "dictionaryTerms": 105,
     "games": 16
   },
   "ios": {
-    "sourceCommit": "30939c80f8b30a3b63dc8963c19464e0d14bf401",
-    "version": "4.2",
-    "build": 12,
+    "sourceCommit": "9171b6de6165c694eb9c0ae44df0272c9502189a",
+    "version": "5.0",
+    "build": 15,
     "storeStatus": "published",
-    "publishedAt": "2026-10-03T18:42:04Z",
-    "storeEvidence": "https://itunes.apple.com/lookup?id=6759349861&country=ca",
-    "storeCheckedAt": "2026-10-17"
-  },
-  "android": {
-    "sourceCommit": "45c8203c0313571e7851cd08ea8a706c95978802",
-    "version": "4.2",
-    "build": 12,
-    "storeStatus": "published",
-    "storeEvidence": "https://play.google.com/store/apps/details?id=com.vizancia.app&hl=en&gl=CA",
-    "publishedAt": "2026-10-03",
-    "storeCheckedAt": "2026-10-05"
-  },
-  "appIconSha256": "db80fe3812e0ddfc6495f7ba93b3a8deb0e7e9a497268876a02765c5d2fa7e2f",
-  "iosCandidate": {
-    "sourceCommit": "2e477ba387b61662bd573224c996aa5f5ec1b027",
-    "version": "4.3",
-    "build": 13,
-    "storeStatus": "not-submitted",
-    "distributionHold": "owner-canceled-store-uploads",
-    "practiceActivities": 41,
-    "practiceQuestions": 118,
-    "learningStages": 5,
-    "firebaseSdkVersion": "12.19.2",
+    "publishedAt": "2026-12-01",
+    "storeEvidence": "https://apps.apple.com/ca/app/vizancia/id6759349861",
+    "storeCheckedAt": "2026-12-13",
     "analyticsDefault": "off",
     "liveAnalyticsReceipt": "unverified",
-    "androidParity": "source-reviewed",
-    "disclosures": "data/ios-app-disclosures.json"
+    "disclosures": "data/ios-app-disclosures.json",
+    "firebaseSdkVersion": "12.19.2"
   },
+  "android": {
+    "sourceCommit": "6caa23c36813a74938ce3ca362ed17b42e4acdbb",
+    "sourceVersion": "5.0",
+    "sourceBuild": 14,
+    "version": null,
+    "storeStatus": "listed",
+    "listingUpdatedAt": "2026-11-29",
+    "storeCheckedAt": "2026-12-13",
+    "storeEvidence": "https://play.google.com/store/apps/details?id=com.vizancia.app",
+    "analyticsDefault": "off",
+    "liveAnalyticsReceipt": "unverified"
+  },
+  "appIconSha256": "db80fe3812e0ddfc6495f7ba93b3a8deb0e7e9a497268876a02765c5d2fa7e2f",
   "marketing": {
     "minimumLessons": 100,
     "catalogNote": "Catalog varies by release; dated counts are historical snapshots."
   },
   "privacyPolicyUrl": "https://vizancia.com/privacy.html",
-  "androidCandidate": {
-    "sourceCommit": "f295fad5ec1b33424443b820f12984a9d10ed783",
-    "version": "4.3",
-    "build": 13,
-    "storeStatus": "not-submitted",
-    "analyticsDefault": "off",
-    "liveAnalyticsReceipt": "unverified",
-    "iosPolicySourceSha256": "7cd5a5bd74c9a0a893054e6633bb1480c63f7e7df7e4b904a2027da795ae190c",
-    "privacyAdaptations": [
-      "App-private WebView storage",
-      "Independent withdrawal markers",
-      "Android share sheet",
-      "Automatic app backup disabled"
-    ]
-  }
+  "sourceNote": "Source references identify reviewed snapshots only. Store listings establish public availability independently. Google Play did not expose a version number."
 }

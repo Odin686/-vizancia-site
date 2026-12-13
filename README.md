@@ -38,46 +38,50 @@ See [the September 2026 review](docs/WEBSITE_REVIEW_2026-09-13.md) for verified 
 
 ## App and website consistency
 
-The October 17 iOS candidate includes FirebaseCore and FirebaseAnalyticsCore
-12.19.2. Collection is off by default and requires explicit 18+ own-personal-use
-consent, completed onboarding, the high band, exactly one profile and Classroom
-Mode off. Website consent and Google Ads goals do not grant that app consent.
-The app sends fixed tab names and SDK technical metadata after opt-in, never
-learning records, responses or local profile IDs. Live event receipt is still
-unverified. Public iOS 4.2 availability was checked against Apple's lookup API
-on October 17; the iOS 4.3 candidate has not been uploaded or submitted.
-Android 4.3 (13) source parity was reviewed on October 25. Both candidates remain unsubmitted; this is not a new store or live-analytics verification. Android uses app-private WebView storage, independent withdrawal markers and the Android share sheet, with automatic app backup disabled.
+The December 13 review found [iOS 5.0 on the Canadian App Store](https://apps.apple.com/ca/app/vizancia/id6759349861).
+[Google Play](https://play.google.com/store/apps/details?id=com.vizancia.app) showed
+an update on November 29 without a public version number. App source snapshots and
+store evidence have different fields in `data/app-releases.json`.
+
+Both reviewed 5.0 implementations require an adult personal-use declaration,
+the Adult / Lifelong Learner stage, a single profile, completed onboarding and
+Classroom Mode off. Choosing a school stage withdraws consent. Website choices
+are separate. Live receipt of app events has not been verified.
+
+The reviewed iOS disclosure export reflects the updated school-stage rule.
+For iOS 5.0 the renderer qualifies the automatic screen reporting assurance.
+Verify the distributed configuration against [Firebase’s guidance](https://firebase.google.com/docs/analytics/screenviews)
+before removing the qualification. Preserve the unmodified source export.
 
 The app owns its privacy wording. This site owns website measurement, support,
 program and Sandbox disclosures. To refresh the shared iOS text:
 
 1. In the iOS checkout, run `python3 Scripts/export_website_disclosures.py /path/to/website/data/ios-app-disclosures.json` after reviewing the app policy.
 2. In this checkout, run `npm run sync:ios`, then `npm run build`.
-3. Review candidate counts and delivery status in `data/app-releases.json` and
+3. Review curriculum counts and store evidence in `data/app-releases.json` and
    the visible release and landing pages. Do not change the published iOS or
    Android records just because a candidate or Firebase project exists.
 4. From the iOS checkout, run the same export command with `--check` to prove
    that the website JSON still matches the Swift source.
 
 `npm run build` rejects stale shared iOS HTML, obsolete no-analytics-SDK claims,
-unsubmitted 4.3 availability claims and differences between visible support
+obsolete release claims and differences between visible support
 answers and their structured FAQ metadata. The JSON contains public disclosure
 text and provenance only; do not copy app source, internal documents or learner
 records here. The separate GitHub Pages learning site has no measurement script;
 vizancia.com retains its existing strict opt-in Analytics and Ads implementation.
 
-## October 25 website copy review
+## Checking a release
 
-Public privacy destination: https://vizancia.com/privacy.html. The separate
-Vizancia-privacypolicy repository retains both legacy URLs as redirects with a
-readable link fallback. This changes the visitor-facing destination, not the
-website hosting provider; GitHub Pages security logs remain disclosed.
+Use `node scripts/release-check.mjs IOS_REPO ANDROID_REPO` for an additional
+local check of the recorded commits and build settings. A newer checkout can
+include unreleased work. Review future updates against independently verified
+store listings. Keep the privacy policy at https://vizancia.com/privacy.html.
 
-Homepage claims use “100+ lessons” and generic game/path wording. Dated release
-snapshots retain their historical counts. Adjust the reviewed lower-bound claim
-if the library falls below 100 lessons. Candidate source references are separate
-from published store records; optional local release checks compare main with
-the candidate references, not with the older published source commits.
+Serve `dist/` locally and run `npm run audit:responsive` on a Mac with Chrome.
+Set `VIZANCIA_PREVIEW_URL` when the local server uses a port other than 4173.
+The check covers 320, 390, 768 and 1440 CSS pixels. Also test keyboard
+navigation, assistive technology and print output on the target devices.
 
 ## Evidence to Action classroom publication
 

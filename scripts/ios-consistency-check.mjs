@@ -5,17 +5,13 @@ import path from 'node:path';
 
 const facts = JSON.parse(await readFile('data/app-releases.json', 'utf8'));
 const disclosures = JSON.parse(await readFile('data/ios-app-disclosures.json', 'utf8'));
-const candidate = facts.iosCandidate;
-assert.equal(candidate.version, disclosures.candidateVersion);
-assert.equal(candidate.build, disclosures.candidateBuild);
-assert.equal(candidate.analyticsDefault, 'off');
-assert.equal(facts.androidCandidate.analyticsDefault, 'off');
-assert.equal(facts.androidCandidate.storeStatus, 'not-submitted');
-assert.match(facts.androidCandidate.sourceCommit, /^[a-f0-9]{40}$/);
-assert.equal(facts.androidCandidate.iosPolicySourceSha256, disclosures.sourcePolicySha256);
+assert.equal(facts.ios.version, disclosures.candidateVersion);
+assert.equal(facts.ios.build, disclosures.candidateBuild);
+assert.equal(facts.ios.analyticsDefault, 'off');
+assert.equal(facts.android.analyticsDefault, 'off');
 assert.equal(facts.privacyPolicyUrl, 'https://vizancia.com/privacy.html');
-assert.equal(candidate.storeStatus, 'not-submitted', 'Review all candidate messaging before changing distribution status');
-assert.match(candidate.sourceCommit, /^[a-f0-9]{40}$/);
+assert.ok(disclosures.sections[0].bullets.some(b => b.includes('Adult / Lifelong Learner')));
+assert.ok(disclosures.sections[3].bullets.some(b => b.includes('school grade level withdraws consent')));
 assert.match(disclosures.sourcePolicySha256, /^[a-f0-9]{64}$/);
 assert.equal(disclosures.sections.map(s => s.sourceSection).join(','), '5,6,7,8,9,10,11,12,13');
 
@@ -33,18 +29,21 @@ async function pages(dir = '.') {
 for (const file of await pages()) {
   const text = await readFile(file, 'utf8');
   assert.doesNotMatch(text, /(?:does not (?:include|contain)|without)[^.<]{0,100}(?:analytics SDK|behavioural analytics)/i, `${file}: obsolete no-SDK claim`);
-  assert.doesNotMatch(text, /4\.3 (?:is (?:live|available)|available|on both stores)/i, `${file}: candidate presented as published`);
+  if (file !== 'changelog.html') {
+    assert.doesNotMatch(text, /\b4\.[23]\b|\b5\.1 (?:is )?(?:available|live|released)|high grade band|upcoming iOS and Android/i, `${file}: review old or prerelease product claims`);
+  }
   assert.doesNotMatch(text, /info@vizancia\.com/i, `${file}: use the confirmed support contact`);
 }
 const policy = await readFile('privacy.html', 'utf8');
 assert.ok(policy.includes('<link rel="canonical" href="https://vizancia.com/privacy.html"'));
 assert.ok(policy.includes('Android storage and sharing'));
 assert.doesNotMatch(policy, /href="https:\/\/(?:odin686\.github\.io|github\.com\/Odin686)\/[^" ]*privacy/i, 'Policy destination must use the branded website');
-const release = await readFile('releases.html', 'utf8');
-assert.ok(release.includes(`${candidate.practiceActivities} practice activities`) || release.includes(`${candidate.practiceActivities} activities`));
-assert.ok(release.includes(`${candidate.practiceQuestions} questions`));
-assert.ok(release.includes(`FirebaseAnalyticsCore ${candidate.firebaseSdkVersion}`));
-assert.ok(release.includes('Neither has been uploaded or submitted to Apple or Google Play'));
+assert.ok(policy.includes('iOS 5.0 may also report automatic screen views'));
+assert.doesNotMatch(policy, /automatic screen reporting (?:is|are) disabled/i);
+assert.ok(policy.includes('I’m 18+ and accept'));
+assert.ok(policy.includes('Essential only'));
+assert.ok(policy.includes('id="website-measurement"'));
+assert.ok(policy.includes('id="ios-analytics"'));
 
 // Search engines must see the same privacy answer a visitor can read.
 const support = await readFile('support.html', 'utf8');
@@ -58,4 +57,4 @@ for (const entry of faq.mainEntity) {
   const answer = detail[1].replace(/<summary>[\s\S]*?<\/summary>/, '');
   assert.equal(normalize(answer), normalize(entry.acceptedAnswer.text), `FAQ metadata differs: ${entry.name}`);
 }
-console.log('iOS candidate, consent boundaries, contact and visible/structured FAQ consistency verified.');
+console.log('iOS disclosures, consent boundaries, contact and visible/structured FAQ consistency verified.');

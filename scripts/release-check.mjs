@@ -7,7 +7,7 @@ const facts = JSON.parse(await readFile('data/app-releases.json', 'utf8'));
 const release = await readFile('releases.html', 'utf8');
 const home = await readFile('index.html', 'utf8');
 for (const [name, count] of Object.entries(facts.counts)) {
-  assert.match(release, new RegExp(`data-release-count="${name}">${count}</span>`), `${name}: release page differs from recorded facts`);
+  assert.match(release, new RegExp(`data-release-count="${name}">${count.toLocaleString('en-US')}</span>`), `${name}: release page differs from recorded facts`);
 }
 assert.equal(facts.marketing.minimumLessons, 100);
 assert.ok(facts.counts.lessons >= facts.marketing.minimumLessons, '100+ lessons claim exceeds reviewed library');
@@ -16,28 +16,40 @@ assert.ok(home.includes('Games and challenges'));
 assert.ok(home.includes('Guided learning paths'));
 assert.doesNotMatch(home, /\b\d+ (?:short lessons|practice games|learning paths)\b|Sixteen games/i, 'Homepage must not promise fixed catalog totals');
 assert.equal(createHash('sha256').update(await readFile('assets/app-icon.png')).digest('hex'), facts.appIconSha256, 'Shared app icon changed');
+assert.equal(facts.ios.storeStatus, 'published');
+assert.equal(facts.android.storeStatus, 'listed');
+assert.equal(facts.android.version, null, 'Verify the Play Store version before adding it to the page');
+assert.equal(facts.curriculumVersion, facts.ios.version);
+assert.ok(release.includes(`The iOS ${facts.curriculumVersion} learning library`));
 for (const platform of ['ios', 'android']) {
-  assert.match(facts[platform].sourceCommit, /^[a-f0-9]{40}$/);
-  assert.ok(['published','unconfirmed'].includes(facts[platform].storeStatus));
+  const record = facts[platform];
+  assert.match(record.sourceCommit, /^[a-f0-9]{40}$/);
+  assert.equal(record.storeCheckedAt, facts.reviewed);
+  const card = release.split(`id="${platform}">`)[1]?.split('</article>')[0];
+  assert.ok(card?.includes(record.storeEvidence), `${platform}: check store destination`);
+  const date = record.publishedAt || record.listingUpdatedAt;
+  const visibleDate = new Date(date).toLocaleDateString('en-US', { timeZone: 'UTC', dateStyle: 'long' });
+  assert.ok(card.includes(`<time datetime="${date}">${visibleDate}</time>`), `${platform}: check store date`);
+  if (platform === 'ios') assert.ok(card.includes(`${record.version} available`));
+  else assert.doesNotMatch(card, /\b\d+\.\d+\b/, 'No verified Android store version');
 }
-for (const platform of ['ios', 'android']) {
-  const f = facts[platform];
-  assert.ok(release.includes(f.storeStatus === 'published' ? `${f.version} available` : `${f.version} update prepared`), `${platform}: release page status differs from facts`);
+for (const file of ['index.html', 'campus.html']) {
+  assert.doesNotMatch(await readFile(file, 'utf8'), /"softwareVersion"/, 'Shared iOS and Android metadata must avoid a single version');
 }
-assert.ok(release.includes(`Vizancia ${facts.curriculumVersion}</h1>`), 'Release page heading differs from curriculumVersion');
-// Optional local release gate: compare BOTH repositories with the recorded source.
-// A new commit requires a fresh content/privacy/store review, even if only docs changed.
+// Optional check of pinned source snapshots. HEAD may contain later, unreleased work.
 const args = process.argv.slice(2);
 if (args.length) {
   assert.equal(args.length, 2, 'Usage: node scripts/release-check.mjs IOS_REPO ANDROID_REPO');
   for (const [index, platform] of ['ios','android'].entries()) {
     const dir = path.resolve(args[index]);
-    const head = execFileSync('git', ['-C', dir, 'rev-parse', 'HEAD'], {encoding:'utf8'}).trim();
-    const dirty = execFileSync('git', ['-C', dir, 'status', '--porcelain'], {encoding:'utf8'}).trim();
-    assert.equal(dirty, '', `${platform} working tree is not clean`);
-    assert.equal(head, facts[`${platform}Candidate`].sourceCommit, `${platform} candidate source changed: review website facts and policies`);
-    const remote = execFileSync('git', ['-C', dir, 'ls-remote', 'origin', 'refs/heads/main'], {encoding:'utf8'}).trim().split(/\s+/)[0];
-    assert.equal(head, remote, `${platform} checkout differs from GitHub main`);
+    const snapshot = facts[platform].sourceCommit;
+    execFileSync('git', ['-C', dir, 'cat-file', '-e', snapshot + '^{commit}']);
+    execFileSync('git', ['-C', dir, 'merge-base', '--is-ancestor', snapshot, 'HEAD']);
+    const ios = platform === 'ios';
+    const project = ios ? 'Vizancia.xcodeproj/project.pbxproj' : 'android/app/build.gradle';
+    const settings = execFileSync('git', ['-C', dir, 'show', snapshot + ':' + project], {encoding:'utf8'});
+    assert.ok(settings.includes(ios ? `MARKETING_VERSION = ${facts.ios.version};` : `versionName "${facts.android.sourceVersion}"`));
+    assert.ok(settings.includes(ios ? `CURRENT_PROJECT_VERSION = ${facts.ios.build};` : `versionCode ${facts.android.sourceBuild}`));
   }
 }
 console.log('Release snapshots, flexible homepage claims and shared app icon verified.');

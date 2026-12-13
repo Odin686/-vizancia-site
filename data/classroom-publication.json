@@ -1,4 +1,11 @@
 {
+  "pamphlet": {
+    "file": "school-garden-pamphlet.pdf",
+    "pages": 2,
+    "sha256": "7352f70d23e00715c7aaaabcddaf69b7a0e835771e9325ffb83b335a372ce7f6",
+    "sizeBytes": 835688,
+    "url": "https://vizancia.com/teachers/activity/school-garden-pamphlet.pdf"
+  },
   "edition": "Classroom studio 2 / Garden investigation / December 2026",
   "publication": "Educator pilot / December 2026 revision",
   "figma": "https://www.figma.com/design/OOMZDMjhMC6ntGYMvnnd1I",
@@ -6,22 +13,22 @@
     {
       "file": "evidence-to-action-complete.pdf",
       "pages": 30,
-      "sha256": "0a7fd16535eb6fc9c64ea3f66fd156cd1a05741eda5af9eff503b438e9e20281",
-      "sizeBytes": 122688,
+      "sha256": "4478f000387740379d077f1eb1cc4831eb9e1fa691acd808428058a45d5887e5",
+      "sizeBytes": 897166,
       "url": "https://vizancia.com/teachers/activity/evidence-to-action-complete.pdf"
     },
     {
       "file": "evidence-to-action-teacher-guide.pdf",
       "pages": 15,
-      "sha256": "b6a7fddf0032be77db97e54ecd54cad48bf631f8e54c265ddd31c9006412380c",
-      "sizeBytes": 78387,
+      "sha256": "7f1b548a9e629abc63d3a8dbc2d8a3af6a18d2a7ffd31c0d823928ae50ca3570",
+      "sizeBytes": 868644,
       "url": "https://vizancia.com/teachers/activity/evidence-to-action-teacher-guide.pdf"
     },
     {
       "file": "evidence-to-action-student-handouts.pdf",
       "pages": 15,
-      "sha256": "d2fb207162b05cc9b54769c5ab64577f0024a285d10b57cf0e73d60282f7b3a3",
-      "sizeBytes": 76750,
+      "sha256": "59740c91f1acdb037aee09eeb831f37b8b5e6b2246c40fc2c04bd57d59bbadd8",
+      "sizeBytes": 84758,
       "url": "https://vizancia.com/teachers/activity/evidence-to-action-student-handouts.pdf"
     }
   ],

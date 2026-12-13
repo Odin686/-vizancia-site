@@ -89,6 +89,9 @@ The December 13, 2026 garden revision builds on the October 25 classroom pilot.
 The complete packet is 30 pages. The separate
 teacher guide and student handouts are 15 pages each. The 27-slide offline
 projection follows the same four-session sequence and staged answer release.
+The shorter `school-garden-pamphlet.pdf` is a separate classroom activity.
+Print both sides on landscape Letter paper, flip on the short edge and fold
+the sheet in half so that the botanical plate faces out.
 The original `can-we-trust-this-pilot.pdf` URL remains a byte-identical alias of
 `evidence-to-action-complete.pdf` for existing outreach links.
 
@@ -113,7 +116,8 @@ Source and build:
 - `scripts/build-classroom-studio.py --publish`: creates current PDF exports.
 - `scripts/build-classroom-projection.py`: generates the matching projection.
 - `scripts/requirements-pdf.txt`: development-only Python dependencies.
-- `scripts/pdf_assets/`: the bundled OFL Inter fonts, layout notes and projection template.
+- `scripts/pdf_assets/`: Inter fonts, the garden pea plate, attribution, layout notes and the slide template.
+- `assets/fonts/caslon/`: Libre Caslon Text and its licence for the website and PDFs.
 
 Render every PDF page, verify teacher/student separation and compare the twelve
 original evidence records before copying exports to `teachers/activity/`.
@@ -124,10 +128,15 @@ do not overwrite the current public packet with its outputs.
 
 The linked Figma document is a historical review composition. The current
 PDFs come from the local renderer and JSON model. The website preview uses
-the actual cover. Regenerate it with the command below after changing the cover.
+pages 1, 6, 19 and 27 from the complete packet. To regenerate these previews,
+run the following commands from the website root after rebuilding the packet.
 
 ```sh
-pdftoppm -scale-to 1120 -f 1 -l 1 -singlefile -png output/pdf/evidence-to-action-complete.pdf assets/fieldwork/cover
+for preview in '1 cover' '6 lesson' '19 records' '27 writing'; do
+  page=${preview% *}
+  name=${preview#* }
+  pdftoppm -scale-to 1120 -f "$page" -l "$page" -singlefile -png output/pdf/evidence-to-action-complete.pdf "assets/fieldwork/$name"
+done
 ```
 
 The homepage pairs Campus and Learn screenshots from the 5.0 iPad and iPhone simulators.

@@ -59,3 +59,38 @@ test('The homepage uses the 5.0 Campus and Learn captures plus the three existin
     assert.ok(section.includes('assets/screenshots/5.0/' + name + '.webp'));
   }
 });
+
+test('The folded garden activity is a two-sided download with printing instructions', async () => {
+  const page = await readFile('teachers/index.html', 'utf8');
+  const {file, pages, sizeBytes, sha256} = publication.pamphlet;
+  const pdf = await readFile('teachers/activity/' + file);
+  assert.equal(pages, 2);
+  assert.equal(pdf.length, sizeBytes);
+  assert.equal(createHash('sha256').update(pdf).digest('hex'), sha256);
+  assert.ok(page.includes('href="activity/' + file + '" download'));
+  assert.match(page, /short edge/);
+  for (const entry of publication.files) {
+    assert.ok(page.includes('href="activity/' + entry.file + '" download'));
+  }
+});
+
+test('The four printed previews open the expected packet pages', async () => {
+  const preview = await readFile('assets/fieldwork/pages.js', 'utf8');
+  const entries = [...preview.matchAll(/\[(\d+), '[^']+', '([a-z]+\.png)(?:\?v=\d+)?'\]/g)];
+  assert.deepEqual(entries.map(([, n]) => studio.pages[Number(n) - 1].code), ['T00', 'T05', 'S03', 'S11']);
+  for (const [, , file] of entries) {
+    const image = await readFile('assets/fieldwork/' + file);
+    assert.equal(image.readUInt32BE(16), 866);
+    assert.equal(image.readUInt32BE(20), 1120);
+  }
+});
+
+test('Classroom materials keep Vizancia branding and print identifiers without relying on colour', async () => {
+  const teachers = await readFile('teachers/index.html', 'utf8');
+  const mark = (await readFile('assets/vizancia-mark.svg')).toString('base64');
+  assert.ok(teachers.includes('src="/assets/vizancia-mark.svg"'));
+  assert.ok(html.includes('data:image/svg+xml;base64,' + mark));
+  assert.match(teachers, /data-for="teacher"[^>]+>Teacher guide <small>T00–T14/);
+  assert.match(teachers, /data-for="student"[^>]+>Student handouts <small>S00–S14/);
+  assert.match(teachers, /data-for="student"[^>]+>Garden pamphlet <small>Student/);
+});

@@ -27,27 +27,27 @@
         {
           "type": "note",
           "label": "Problem to solve",
-          "text": "The Campus wants to conserve water while keeping its garden healthy. Should it adopt a proposed AI watering system, run a limited test, choose a simpler option or wait? No purchase must be made today.",
+          "text": "The school wants to save water and keep its garden healthy. A supplier has offered an AI watering system. Would your class buy it, test it on a small plot, use a timer or wait for better evidence?",
           "kind": "human"
         },
         {
           "type": "table",
           "headers": [
-            "Student output",
-            "Evidence to retain"
+            "Work to keep",
+            "Questions for discussion"
           ],
           "rows": [
             [
-              "A one-page recommendation",
-              "The action, supporting records, limits, a next check and a responsible role."
+              "A note to the school",
+              "What should we do? Which record supports that choice? What should someone check next?"
             ],
             [
-              "An AI contribution report",
-              "What the prepared AI reply added, missed or overstated; what the learner accepted, changed or rejected."
+              "A check of the AI reply",
+              "Which idea helped? Which claim needed checking? What would you keep, change or leave out?"
             ],
             [
-              "An iteration trail",
-              "The first view, independent check, revised brief and reason for a meaningful final edit."
+              "The first and final drafts",
+              "What changed between the two? Which discovery led you to revise your request?"
             ]
           ],
           "widths": [
@@ -95,7 +95,7 @@
               "Name the task, the records to use and any limits. Say which part you will do yourself."
             ],
             [
-              "Identify the contribution",
+              "Name a useful idea",
               "Quote a useful suggestion. Describe what it adds to your own thinking."
             ],
             [
@@ -197,15 +197,15 @@
           ],
           "rows": [
             [
-              "Confirm school approval, accommodations and screen/device rules. Paper is a complete route.",
-              "Ask for a first idea before showing the prepared reply. Make students point to a specific source detail."
+              "Check school permissions and plan for individual needs. You can teach the whole lesson on paper.",
+              "Give everyone a quiet moment to write or draw a first idea. Ask which detail in the record supports it."
             ],
             [
               "Print selected pages and plan pairs or groups of three. Rotate reader, checker and reporter.",
               "Distinguish what was observed, what is proposed, what people value and what remains unknown."
             ],
             [
-              "Keep baseline work and identified responses within the school.",
+              "Keep the first exercise and any work that identifies a student at school.",
               "Read aloud, enlarge print, allow drawing or scribing and keep agreed supports comparable."
             ]
           ],
@@ -242,34 +242,34 @@
           "type": "table",
           "headers": [
             "Minutes",
-            "Teacher move",
-            "Student task"
+            "Focus",
+            "In the classroom"
           ],
           "rows": [
             [
               "0-5",
               "Introduce",
-              "Read S01. Name the decision; students preserve a first view on S02."
+              "Read S01 together. Give everyone a quiet minute to record a first choice on S02."
             ],
             [
               "5-13",
               "Investigate",
-              "Release S03. Read the records; ask what was measured, for how long and under which conditions."
+              "Hand out S03. What did the groundskeeper measure? Ask students to mark the dates and circle the two quantities."
             ],
             [
               "13-25",
               "Frame",
-              "Students define success, an unknown and at least two possible actions."
+              "Invite pairs to describe a healthy garden. What do we still need to know? Compare two possible actions."
             ],
             [
               "25-37",
               "Brief",
-              "Complete S04: goal, permitted sources, constraints and kind of help. No reply yet."
+              "On S04, ask for one kind of help. Name the records to use and the limits of the task. Keep the replies for next time."
             ],
             [
               "37-45",
               "Explain",
-              "Share why the chosen help fits the task. Preserve the brief before session 2."
+              "Ask a partner why that help would be useful. Save the request for the next lesson."
             ]
           ],
           "widths": [
@@ -280,8 +280,8 @@
         },
         {
           "type": "note",
-          "label": "Teacher key • discuss after students explain",
-          "text": "The watering log supports a small observed comparison. It does not establish plant health, universal savings or a verified price. Let students find the limits before modelling them.",
+          "label": "For discussion after students share their thinking",
+          "text": "The log shows how much water two beds used over two days. It says nothing about the health of the plants or the price of the system. Give students time to notice these gaps.",
           "kind": "teacher"
         },
         {
@@ -303,34 +303,34 @@
           "type": "table",
           "headers": [
             "Minutes",
-            "Teacher move",
-            "Student task"
+            "Focus",
+            "In the classroom"
           ],
           "rows": [
             [
               "0-5",
               "Recall",
-              "Revisit the student brief and success criteria before showing a reply."
+              "Reread the request on S04. What would a useful answer tell us?"
             ],
             [
               "5-13",
               "Inspect",
-              "Release S05. Compare prepared replies A/B and the source inventory."
+              "Hand out S05. Read replies A and B alongside the list of records."
             ],
             [
               "13-25",
               "Report",
-              "Complete S06: quote a useful contribution, a concern and a question."
+              "On S06, note one useful idea, a doubt and a question."
             ],
             [
               "25-37",
               "Check",
-              "Complete S07 against S03 and the inventory; calculate if useful."
+              "On S07, compare one claim with the original record on S03. Check the arithmetic or look for the source of a price."
             ],
             [
               "37-45",
               "Decide",
-              "Record which claim to keep, qualify, remove or leave unresolved, with a reason."
+              "Choose a sentence to keep, narrow, remove or leave open. Explain the choice."
             ]
           ],
           "widths": [
@@ -341,8 +341,8 @@
         },
         {
           "type": "note",
-          "label": "Teacher key • discuss after students explain",
-          "text": "Reply B narrows the two-day result but adds an unsupported 30-credit price. Unknown is not zero. Reply A generalises beyond the records. A second AI reply does not supply independent confirmation.",
+          "label": "For discussion after students share their thinking",
+          "text": "Reply A promises the same saving everywhere. Reply B sticks to two days but quotes a price of 30 credits. Ask where that price came from. The folder gives no price, so the cost is still unknown.",
           "kind": "teacher"
         },
         {
@@ -364,34 +364,34 @@
           "type": "table",
           "headers": [
             "Minutes",
-            "Teacher move",
-            "Student task"
+            "Focus",
+            "In the classroom"
           ],
           "rows": [
             [
               "0-5",
               "Prioritise",
-              "Which gap in the evidence could most affect your decision?"
+              "Which missing fact would make the biggest difference to your advice?"
             ],
             [
               "5-13",
               "Investigate",
-              "Read S08. Identify needs involving access, permission, cost and human responsibility."
+              "Read S08. Who can reach the controls? Who can approve the cost or stop the system?"
             ],
             [
               "13-25",
               "Revise",
-              "Write S09 before releasing S10. Inspect the prepared revision against the new requirements."
+              "Write a new request on S09. Then read S10. Which new question does the reply answer?"
             ],
             [
               "25-37",
               "Create",
-              "Complete S11. Explain the decision, what AI contributed and one important change the learner made."
+              "Write to the school on S11. Point to an idea from the reply and explain one change you made."
             ],
             [
               "37-45",
               "Defend",
-              "A partner challenges one claim or condition. The learner revises or explains why it stands."
+              "Ask a partner to question one claim. Change the wording or explain why the claim should stand."
             ]
           ],
           "widths": [
@@ -402,8 +402,8 @@
         },
         {
           "type": "note",
-          "label": "Teacher key • discuss after students explain",
-          "text": "S10 is a prepared revision based on the supplied findings, not a response to each student's brief. It improves the source boundary, but the class must still judge the action, feasible safeguards and unresolved questions.",
+          "label": "For discussion after students share their thinking",
+          "text": "The author of S10 wrote it before class. It describes the limits of the test more carefully. Ask students which checks they could carry out in this garden and who should agree to a trial.",
           "kind": "teacher"
         },
         {
@@ -425,34 +425,34 @@
           "type": "table",
           "headers": [
             "Minutes",
-            "Teacher move",
-            "Student task"
+            "Focus",
+            "In the classroom"
           ],
           "rows": [
             [
               "0-5",
               "Frame",
-              "Introduce the new library problem without diagnosing its measurement error."
+              "Introduce the library question. Give students time to notice what the records measure."
             ],
             [
               "5-13",
               "Inspect",
-              "Release S12. Read independently with agreed access support."
+              "Hand out S12. Allow quiet reading time and the usual reading supports."
             ],
             [
               "13-25",
               "Apply",
-              "Complete S13 before substantive hints or feedback; preserve the response."
+              "Students complete S13 on their own. Keep this first answer before offering suggestions."
             ],
             [
               "25-37",
               "Challenge",
-              "Only now compare the first reasoning and discuss a source check."
+              "Compare two ways to check the claim. Which record would you use?"
             ],
             [
               "37-45",
               "Revise",
-              "Release S14. Explain a revision or a justified recheck and any support used."
+              "Hand out S14. Explain what changed or why the first choice still stands. Note any help you used."
             ]
           ],
           "widths": [
@@ -463,14 +463,14 @@
         },
         {
           "type": "note",
-          "label": "Teacher key • discuss after students explain",
+          "label": "For discussion after students share their thinking",
           "text": "Save S13 first. Pages read and comprehension differ. The groups, reading materials and noise levels also differ. Ask for a fair way to check understanding and accommodate different readers.",
           "kind": "teacher"
         },
         {
           "type": "text",
           "label": "Ask the class",
-          "text": "After preserving the first response: what did the source measure, and what did the claim promise?"
+          "text": "Once you have collected the first answers, ask, “What did the library measure? What did the claim promise?”"
         }
       ],
       "opening": "The library needs a decision. Work on your own first and show which record influenced you.",
@@ -607,8 +607,8 @@
               "What did you establish for yourself?"
             ],
             [
-              "Iteration",
-              "A changed instruction or edit linked to a finding, rather than polishing alone.",
+              "Revision",
+              "A change to the request or advice that follows from a discovery.",
               "What changed, and why did it matter?"
             ],
             [
@@ -680,7 +680,7 @@
         },
         {
           "type": "text",
-          "label": "Adapt the time rather than compress the learning",
+          "label": "When time is short",
           "text": "Replace a prepared-reply comparison or plan an extra block. Preserve time for students' own thinking, independent checking and explanation. Do not crowd the demo into the independent transfer task."
         },
         {
@@ -846,16 +846,16 @@
           ],
           "rows": [
             [
-              "A recommendation",
-              "State the action, the evidence, a limit, a next check and a responsible role."
+              "Your advice to the school",
+              "What should the school do? Use one record and explain what you still need to know. Who could check?"
             ],
             [
-              "An AI contribution report",
-              "Show something AI added, a concern you investigated and what you accepted, changed or rejected."
+              "Your reading of the AI reply",
+              "Mark a useful idea and a claim that needed checking. Explain what you kept, changed or left out."
             ],
             [
-              "A revision trail",
-              "Keep your first view, independent check, revised instruction and explanation of a final edit."
+              "Two drafts",
+              "Keep your first choice and the request you rewrote. Show what led you to change a sentence."
             ]
           ],
           "widths": [
@@ -890,19 +890,19 @@
         {
           "type": "field",
           "label": "01 / My first recommendation",
-          "prompt": "What would you do now, and why?",
+          "prompt": "What would you do now? Why?",
           "height": 100
         },
         {
           "type": "field",
-          "label": "02 / A good outcome would mean...",
-          "prompt": "Consider the garden, the people affected and what must not be sacrificed.",
+          "label": "02 / What would a good result look like?",
+          "prompt": "Imagine coming back to the garden in a month. What would you look for?",
           "height": 95
         },
         {
           "type": "field",
-          "label": "03 / What I know, assume and need to find out",
-          "prompt": "Separate a fact from an assumption. Name one uncertainty.",
+          "label": "03 / What do I still need to know?",
+          "prompt": "Write one fact and one guess. What could help you check the guess?",
           "height": 100
         },
         {
@@ -953,26 +953,26 @@
       "blocks": [
         {
           "type": "field",
-          "label": "01 / Task, audience and my current view",
-          "prompt": "What are we deciding, for whom, and what do I already think?",
+          "label": "01 / My first choice",
+          "prompt": "Who needs our advice? What do I think the school should do?",
           "height": 75
         },
         {
           "type": "field",
           "label": "02 / Where I need help",
-          "prompt": "Organise, explain, question, compare or review? What remains my responsibility?",
+          "prompt": "Would it help to compare two choices or explain a number? What will I do myself?",
           "height": 75
         },
         {
           "type": "field",
-          "label": "03 / Sources, constraints and output",
-          "prompt": "Name the allowed records. Ask for unknowns to be labelled and unsupported facts to be left out.",
+          "label": "03 / What the reply should include",
+          "prompt": "Which records may the writer use? Ask them to point out any missing facts.",
           "height": 90
         },
         {
           "type": "field",
           "label": "04 / How I will check the result",
-          "prompt": "Which claim or reasoning step will I check independently?",
+          "prompt": "Which detail will I check myself? How?",
           "height": 65
         }
       ]
@@ -1018,25 +1018,25 @@
         {
           "type": "field",
           "label": "01 / A useful contribution",
-          "prompt": "What did the reply help you notice, organise or explain?",
+          "prompt": "What did the reply help you notice or explain?",
           "height": 85
         },
         {
           "type": "field",
           "label": "02 / A statement I would challenge",
-          "prompt": "Quote or summarise the detail. What is your concern?",
+          "prompt": "Copy the key words or use your own. Why do you doubt them?",
           "height": 85
         },
         {
           "type": "field",
           "label": "03 / A question that could change the decision",
-          "prompt": "Which assumption, missing detail or person’s needs could change your mind?",
+          "prompt": "Which missing fact or person’s needs might change your mind?",
           "height": 85
         },
         {
           "type": "field",
-          "label": "04 / My independent checking plan",
-          "prompt": "What will I calculate, inspect or ask a knowledgeable person?",
+          "label": "04 / How I will check",
+          "prompt": "What could I count or look up? Who could I ask?",
           "height": 60
         }
       ]
@@ -1050,19 +1050,19 @@
         {
           "type": "field",
           "label": "01 / The claim I checked",
-          "prompt": "Write the precise statement, not just the topic.",
+          "prompt": "Write the exact words you checked.",
           "height": 55
         },
         {
           "type": "field",
           "label": "02 / What I did and what I found",
-          "prompt": "Name the record and exact detail, calculation or independent method.",
+          "prompt": "Name the record. Show your calculation or the detail you found.",
           "height": 100
         },
         {
           "type": "field",
           "label": "03 / My judgment",
-          "prompt": "Does the evidence support the claim, only part of it or none of it? What is still unclear?",
+          "prompt": "Which words can the record support? Which words are still in doubt?",
           "height": 85
         },
         {
@@ -1113,20 +1113,20 @@
       "blocks": [
         {
           "type": "field",
-          "label": "01 / The finding that changes my instruction",
-          "prompt": "Name the evidence, constraint or missing perspective. Why does it matter?",
+          "label": "01 / What I discovered",
+          "prompt": "Which detail on S07 or S08 changed what you need to ask? Why?",
           "height": 85
         },
         {
           "type": "field",
-          "label": "02 / My challenge question",
-          "prompt": "What should the help reconsider or explain? Avoid asking only for confidence or more polish.",
+          "label": "02 / A question for the writer",
+          "prompt": "What should the writer look at again? What needs a better explanation?",
           "height": 65
         },
         {
           "type": "field",
-          "label": "03 / My revised brief",
-          "prompt": "State the new requirements, allowed sources, unknowns and kind of revision needed.",
+          "label": "03 / My new request",
+          "prompt": "Name the records the writer should use, what is missing and what you want changed.",
           "height": 140
         },
         {
@@ -1146,7 +1146,7 @@
         {
           "type": "note",
           "label": "Prepared AI-style revision",
-          "text": "The supplied two-day comparison recorded 10 rather than 20 litres. That supports describing this small test, not promising the same result everywhere. Plant health and other conditions were not measured; the price is not established by the records. Options include a supervised trial with approval, a simpler timer or waiting for better information. A trial proposal should address water use, plant health, access, privacy and a manual stop. The responsible people must agree the checks and review conditions before acting.",
+          "text": "In two days, one bed used 10 litres and the other used 20. We do not know what would happen over a whole season or how healthy the plants were. The records give no price. The school could ask permission for a longer trial, try a simple timer or wait. In a trial, someone would need to check the plants and the water use. Who could reach the controls? Who could stop the system by hand? Agree on a review date and decide how to keep private information out of the records.",
           "kind": "ai"
         },
         {
@@ -1178,19 +1178,19 @@
         {
           "type": "field",
           "label": "01 / Our recommendation",
-          "prompt": "State an action, a source detail, a limitation, a next check and a responsible role. Distinguish a proposed safeguard from an observed result.",
+          "prompt": "What should the school do? Use one record. Explain what it leaves out and who should check next. Make clear which steps you are proposing.",
           "height": 175
         },
         {
           "type": "field",
           "label": "02 / What I changed after reading the reply",
-          "prompt": "What did you accept, change or reject? Name one specific change and the reason for it.",
+          "prompt": "Which part of the reply did you keep, change or leave out? Give one reason.",
           "height": 95
         },
         {
           "type": "field",
-          "label": "03 / Remaining uncertainty and responsibility",
-          "prompt": "What could change your decision? Who must approve, check or stop the action?",
+          "label": "03 / Who decides?",
+          "prompt": "What might change your mind? Who can approve or stop the plan?",
           "height": 80
         }
       ]
@@ -1236,19 +1236,19 @@
         {
           "type": "field",
           "label": "01 / My initial view",
-          "prompt": "What would you recommend about the display, and why?",
+          "prompt": "What would you recommend about the display? Why?",
           "height": 70
         },
         {
           "type": "field",
-          "label": "02 / The AI contribution and my independent check",
-          "prompt": "What does the summary say? What does a named original record establish? Explain a limit.",
+          "label": "02 / Checking the summary",
+          "prompt": "Choose one claim. Which library record did you use to check it? What can that record tell you?",
           "height": 120
         },
         {
           "type": "field",
           "label": "03 / My recommendation and next check",
-          "prompt": "Choose an action, explain the help you would use or decline, and keep a person responsible.",
+          "prompt": "What should the library do? What help would you use or turn down? Who should decide?",
           "height": 145
         }
       ]
@@ -1261,26 +1261,26 @@
       "blocks": [
         {
           "type": "field",
-          "label": "01 / Feedback, question or new check",
-          "prompt": "What did you investigate after your first response? Note any help or substantive hint.",
+          "label": "01 / A question or a new discovery",
+          "prompt": "What did you look into after your first answer? What help did you get?",
           "height": 85
         },
         {
           "type": "field",
           "label": "02 / What I changed or kept",
-          "prompt": "Connect your change or recheck to a source, a need or a reasoning gap.",
+          "prompt": "Which detail helped you make up your mind?",
           "height": 130
         },
         {
           "type": "field",
-          "label": "03 / What I can now explain without copying AI",
-          "prompt": "What did I understand for myself? When would I use, limit or stop AI help?",
+          "label": "03 / What I can explain in my own words",
+          "prompt": "What do you understand now? When would you ask for help and when would you stop?",
           "height": 95
         },
         {
           "type": "note",
           "label": "Next time",
-          "text": "Think first. Ask for specific help. Identify what it added. Check a claim. Revise for a reason. Explain the decision yourself.",
+          "text": "When you meet a claim like this again, where will you look for the original record? How will you decide whether the claim goes too far?",
           "kind": "check"
         }
       ]

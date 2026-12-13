@@ -13,7 +13,15 @@ provides the public domain scan. The website previews are rendered from the
 packet, with no request to third-party font or artwork services.
 
 Use Letter pages, 46-point side margins and the stable T00 to T14 and S00 to S14
-codes. The pine and clay headings keep text labels for grayscale printing.
+codes. Use pine (#224D3D) for teacher guidance, clay (#87402C) for student work
+and Vizancia navy (#10213F) for shared materials and prepared examples. Preserve
+the text labels for grayscale printing. The usual watering schedule uses navy
+and the new system uses pine, with volumes in litres on both rows.
+
+The PDF renderer places the existing horizontal logo from
+`assets/vizancia-logo-horizontal-1200.png`. The offline slide generator embeds
+`assets/vizancia-mark.svg` so the mark travels with a saved copy of the slides.
+
 Check the two-day water figures against S03 and the prepared claim against S05.
 
 The pamphlet uses one landscape Letter sheet. Print both sides with a short-edge

@@ -84,3 +84,13 @@ test('The four printed previews open the expected packet pages', async () => {
     assert.equal(image.readUInt32BE(20), 1120);
   }
 });
+
+test('Classroom materials keep Vizancia branding and print identifiers without relying on colour', async () => {
+  const teachers = await readFile('teachers/index.html', 'utf8');
+  const mark = (await readFile('assets/vizancia-mark.svg')).toString('base64');
+  assert.ok(teachers.includes('src="/assets/vizancia-mark.svg"'));
+  assert.ok(html.includes('data:image/svg+xml;base64,' + mark));
+  assert.match(teachers, /data-for="teacher"[^>]+>Teacher guide <small>T00–T14/);
+  assert.match(teachers, /data-for="student"[^>]+>Student handouts <small>S00–S14/);
+  assert.match(teachers, /data-for="student"[^>]+>Garden pamphlet <small>Student/);
+});

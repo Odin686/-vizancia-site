@@ -5,7 +5,8 @@
   --ink:#1c372e;
   --text:#46564e;
   --pine:#224d3d;
-  --clay:#914329;
+  --clay:#87402c;
+  --navy:#10213f;
   --line:#cbd2c7;
   --paper:#faf8f1;
   --leaf:#e9eee6;
@@ -36,7 +37,7 @@ svg{flex:none}
 header{border-bottom:1px solid var(--line)}
 .mast,.brand,nav,.actions,.facts,.facts li,.button,.link,.preview figcaption{display:flex;align-items:center}
 .mast{min-height:78px;justify-content:space-between;gap:20px}
-.brand{font:800 1.38rem/1.2 Jakarta,sans-serif;color:var(--ink);gap:9px;text-decoration:none;letter-spacing:-.05em}
+.brand{font:800 1.38rem/1.2 Jakarta,sans-serif;color:var(--navy);gap:9px;text-decoration:none;letter-spacing:-.05em}
 .brand img{border-radius:23%;width:34px}
 nav{gap:clamp(18px,2.6vw,40px)}
 nav a,.button,.link,#proMenu{display:inline-flex;justify-content:center;align-items:center;min-height:44px;gap:10px;font:700 .94rem/1.35 Jakarta,system-ui,sans-serif}
@@ -51,6 +52,8 @@ nav a:hover,nav a[aria-current]{color:var(--pine);text-decoration:underline;text
 .mast .button{min-height:44px;padding:9px 19px;font-size:.895rem}
 .label{font:700 .77rem/1.45 Jakarta,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin-bottom:20px}
 .label span{padding-inline:8px}
+.introduction .label,.plan .label{color:var(--pine)}
+.library .label,.record .label{color:var(--navy)}
 .hero{background:var(--paper);border-bottom:1px solid var(--line)}
 .spread,.pair{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:7%}
 .spread{padding-block:clamp(44px,4.4vw,72px)}
@@ -76,12 +79,16 @@ nav a:hover,nav a[aria-current]{color:var(--pine);text-decoration:underline;text
 .files a:last-child,details:last-of-type{border-bottom:1px solid var(--line)}
 .files a{display:flex;gap:9px 20px;align-items:center;text-decoration:none;padding:18px 3px;color:var(--ink);font-size:1.14rem;font-weight:600}
 .files small{font:400 .92rem/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:var(--text);margin-left:auto}
-.files svg{color:var(--pine)}
+.files a{--accent:var(--navy)}
+.files [data-for="teacher"]{--accent:var(--pine)}
+.files [data-for="student"]{--accent:var(--clay)}
+.files a::before{content:"";background:var(--accent);height:1.4em;width:3px;flex:none}
+.files svg{color:var(--accent)}
 .files a:hover,.stops a:hover{color:var(--clay);text-decoration:underline}
 .investigation{background:var(--leaf)}
-blockquote{font-size:clamp(1.5rem,2.1vw,1.94rem);line-height:1.34;letter-spacing:-.02em;color:var(--pine);margin:22px 0 10px;font-style:italic}
+blockquote{font-size:clamp(1.5rem,2.1vw,1.94rem);line-height:1.34;letter-spacing:-.02em;color:var(--navy);margin:22px 0 10px;font-style:italic}
 .investigation .fine{margin-top:7px}
-.record{background:#fff;padding:clamp(22px,3.1vw,46px);border-top:3px solid var(--pine)}
+.record{background:#fff;padding:clamp(22px,3.1vw,46px);border-top:3px solid var(--navy)}
 .record .label{display:flex;justify-content:space-between;gap:8px;margin-bottom:23px;padding-bottom:15px;border-bottom:1px solid var(--line)}
 .record .label span{padding:0}
 .record h3+p{margin-top:8px;font-size:1rem}
@@ -90,7 +97,7 @@ blockquote{font-size:clamp(1.5rem,2.1vw,1.94rem);line-height:1.34;letter-spacing
 .bars div+div{margin-top:17px}
 .bars div::after{
   content:"";grid-column:1/-1;
-  background:linear-gradient(to right,transparent calc(100% - 2px),white 0) 0 0/5% 100%,var(--clay);
+  background:linear-gradient(to right,transparent calc(100% - 2px),white 0) 0 0/5% 100%,var(--navy);
   height:clamp(12px,1.6vw,22px);margin-top:5px
 }
 .bars div+div::after{background-color:var(--pine);background-image:linear-gradient(to right,transparent calc(100% - 2px),white 0),linear-gradient(to right,var(--pine) 50%,#e4e9e1 50%);background-size:5% 100%,100% 100%}
@@ -98,7 +105,7 @@ summary{display:flex;align-items:center;gap:18px;font-size:1.15rem;font-weight:6
 summary::-webkit-details-marker{display:none}
 summary::after{content:'+';font:400 1.46rem/1 Arial;margin-left:auto;color:var(--pine)}
 [open]>summary::after{content:'−'}
-summary span{font:italic 400 1.24rem var(--book);color:var(--clay)}
+summary span{font:italic 400 1.24rem var(--book);color:var(--pine)}
 details[open]{padding-bottom:18px}
 details p{color:var(--text);font-size:1.02rem}
 .record details{border-bottom:none;padding-bottom:0;margin-top:24px}
@@ -117,7 +124,7 @@ footer,footer #website-choices{background:#18392f;color:white}
 .foot a:hover{text-decoration:underline}
 .foot img{border:1px solid #ffffff55}
 .copyright{border-top:1px solid #ffffff42;text-align:center;padding-top:20px;font-size:.9rem}
-footer #website-choices .privacy-choices-button,footer a,footer .brand{color:white}
+footer #website-choices .privacy-choices-button,footer a,footer .brand,footer .brand:hover{color:white}
 footer :focus-visible,footer #website-choices :focus-visible{outline-color:#f4cf94}
 @media(max-width:980px){
   .mast{min-height:72px;flex-wrap:wrap;gap:0 14px}
@@ -131,9 +138,10 @@ footer :focus-visible,footer #website-choices :focus-visible{outline-color:#f4cf
   .facts{column-gap:15px}
   .facts li{font-size:.9rem}
   .pair{gap:5%}
-  .files a{display:grid;grid-template-columns:1fr auto;gap:4px;padding:13px 0}
-  .files small{grid-row:2;grid-column:1;margin:0}
-  .files svg{grid-column:2;grid-row:1/3}
+  .files a{display:grid;grid-template-columns:3px 1fr auto;gap:4px 12px;padding:13px 0}
+  .files a::before{grid-row:1/3;height:100%}
+  .files small{grid-row:2;grid-column:2;margin:0}
+  .files svg{grid-column:3;grid-row:1/3}
   .foot{grid-template-columns:repeat(4,1fr)}
   .foot>div:first-child{grid-column:1/-1}
 }

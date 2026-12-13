@@ -27,10 +27,10 @@ const preview = document.querySelector('.preview');
 const book = preview.querySelector('a');
 const caption = preview.querySelector('figcaption span');
 const pages = [
-  [1, 'Packet cover', 'cover.png?v=2'],
-  [6, 'First lesson', 'lesson.png'],
-  [19, 'Garden records', 'records.png'],
-  [27, 'Student writing sheet', 'writing.png']
+  [1, 'Packet cover', 'cover.png?v=3'],
+  [6, 'First lesson', 'lesson.png?v=3'],
+  [19, 'Garden records', 'records.png?v=3'],
+  [27, 'Student writing sheet', 'writing.png?v=3']
 ];
 let current = 0;
 function showPreview(index) {

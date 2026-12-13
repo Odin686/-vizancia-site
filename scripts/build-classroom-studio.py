@@ -33,7 +33,9 @@ for face in ('Caslon', 'Caslon-Italic'):
     pdfmetrics.registerFont(TTFont(face, str(ROOT / 'assets/fonts/caslon' / (face + '.ttf'))))
 
 INK, TEXT = '#1F302B', '#47564F'
-PINE, CLAY = '#224F3D', '#87402C'
+PINE, CLAY, NAVY = '#224D3D', '#87402C', '#10213F'
+BLUE_PAPER = '#EFF3F9'
+WORDMARK = str(ROOT / 'assets/vizancia-logo-horizontal-1200.png')
 PAPER, RULE, SAGE, LINEN = '#FFFFFF', '#A4B1A5', '#EFF3ED', '#F8F3E9'
 PLATE = str(ASSETS / 'pisum-sativum.jpg')
 L, W = 46, 520
@@ -44,6 +46,12 @@ def para(value, size, lead, colour=INK, bold=False, face=None):
     style = ParagraphStyle('body', fontName=face or ('Bold' if bold else 'Regular'),
                            fontSize=size, leading=lead, textColor=colors.HexColor(colour))
     return Paragraph(escape(value).replace('\n', '<br/>'), style)
+
+
+def wordmark(c, x, centre_y, size):
+    """Align the visible 280px emblem within the 1200 by 360 brand artwork."""
+    unit = size / 280
+    c.drawImage(WORDMARK, x-40*unit, centre_y-180*unit, 1200*unit, 360*unit, mask='auto')
 
 
 def garden_plate(c, centre, bottom, height):
@@ -104,7 +112,7 @@ class Page:
             section = f'Session {self.number-4}    /    ' + section
         self.text(self.code, 755, 12, 16, self.colour, True, width=36)
         self.label(section, 753, self.colour, L+44, 395)
-        self.text('Vizancia', 759, 16, 22, INK, x=L+W-79, width=79, align=2, face='Caslon')
+        wordmark(self.c, L+W-63, 747, 20)
         self.rule(728, colour=self.colour)
         y = self.text(self.p['title'], 707, 29, 36, INK, face='Caslon') - 5
         return self.text(self.p['subtitle'], y, 11.7, 16.5, TEXT) - 21
@@ -112,17 +120,18 @@ class Page:
     def footer(self):
         self.rule(44)
         who = 'Student handouts' if self.student else 'Teacher guide'
-        self.text('Evidence to Action', 35, 10, 13, INK, width=130, footer=True, face='Caslon-Italic')
-        self.text(who + '     /     December 2026', 34, 9, 12, TEXT, x=L+120, width=W-240,
+        self.text('vizancia.com/teachers', 34, 9, 12, NAVY, True, width=120, footer=True)
+        self.text('Evidence to Action     /     ' + who, 34, 9, 12, self.colour, x=L+120, width=W-240,
                   align=1, footer=True)
         self.text(f'{self.code}     /     {self.number+1} of 15', 34, 9, 12,
                   self.colour, True, 441, 125, 2, footer=True)
 
     def cover(self):
-        self.text('Vizancia', 757, 18, 23, PINE, width=140, face='Caslon')
+        wordmark(self.c, L, 745, 28)
         self.text('GRADES 6-8     /     EDUCATOR PILOT', 751, 9.5, 14, PINE, True, 256, 310, 2)
         self.rule(719, colour=PINE)
-        edition_line(self.c, 306, 681, 'TEACHER GUIDE' if self.teacher_only else 'CLASSROOM EDITION', CLAY)
+        edition_line(self.c, 306, 681, 'TEACHER GUIDE' if self.teacher_only else 'CLASSROOM EDITION',
+                     PINE if self.teacher_only else NAVY)
         self.text('Evidence to Action', 657, 51, 65, PINE, align=1, face='Caslon')
         self.text(self.p['subtitle'], 583, 17, 23, INK, align=1, face='Caslon-Italic')
         garden_plate(self.c, 306, 204, 330)
@@ -136,13 +145,16 @@ class Page:
             x = L+i*180
             self.text(title, 150, 15, 20, PINE, x=x, width=160, face='Caslon')
             self.text(caption, 123, 10.5, 14, TEXT, x=x, width=156)
-        self.text('Teacher pages T00 to T14. ' + ('Download the student sheets separately.' if self.teacher_only
-                  else 'Student sheets begin on page 16.'), 76, 10.2, 14, TEXT, align=1)
+        self.text('T00 to T14   /   Teacher guide', 76, 10, 14, PINE, True, width=208)
+        sheets = 'Student sheets available separately' if self.teacher_only else 'Student sheets start on page 16'
+        self.text('S00 to S14   /   ' + sheets, 76, 10, 14, CLAY, True, L+208, W-208, 2)
         return 62
 
     def note(self, block, y):
-        warm = block.get('kind') in ('teacher', 'ai')
-        tint, ink = (LINEN, CLAY) if warm else (SAGE, PINE)
+        if block.get('kind') == 'ai':
+            tint, ink = BLUE_PAPER, NAVY
+        else:
+            tint, ink = (LINEN, CLAY) if self.student else (SAGE, PINE)
         size, lead = (10.5, 14) if block.get('bodyStyle') == 'small' else (11.15, 15.4)
         height = 42 + para(block['text'], size, lead).wrap(W-32, 900)[1]
         self.box(L, y, W, height, tint)
@@ -153,7 +165,7 @@ class Page:
 
     def steps(self, block, y):
         for i, (title, body) in enumerate(block['rows'], 1):
-            self.text(f'{i:02}', y, 19, 23, CLAY, width=38, face='Caslon-Italic')
+            self.text(f'{i:02}', y, 19, 23, PINE, width=38, face='Caslon-Italic')
             self.text(title, y, 15.5, 19, PINE, x=L+49, width=W-49, face='Caslon')
             self.text(body, y-22, 11.5, 15.7, INK, False, L+49, W-49)
             y -= 69
@@ -200,7 +212,7 @@ class Page:
 
     def source(self, block, y):
         ai = 'Authored simulation' in block['source']
-        ink = CLAY if ai else PINE
+        ink = NAVY if ai else INK
         letter, title = block['label'].split('. ', 1)
         self.text(letter + '.', y+2, 21, 25, ink, width=36, face='Caslon-Italic')
         x, w = L+46, W-46
@@ -208,7 +220,7 @@ class Page:
         y = self.text(block['source'], y, 10, 13, TEXT, False, x, w) - 10
         y = self.text(block['text'], y, 12, 17, INK, False, x, w) - 17
         if self.code == 'S03' and letter == 'A':
-            for tag, litres, colour in [('Usual schedule', 20, CLAY), ('New system', 10, PINE)]:
+            for tag, litres, colour in [('Usual schedule', 20, NAVY), ('New system', 10, PINE)]:
                 self.text(tag, y, 10, 13, INK, True, x, 105)
                 self.box(x+109, y-2, 14*litres, 11, colour)
                 self.text(f'{litres} L', y, 10.5, 13, INK, True, x+120+14*litres, 52)
@@ -330,14 +342,17 @@ def build_pamphlet(name, publish):
     def begin(number, section, heading):
         c.saveState()
         c.translate(396 if number in (1, 3) else 0, 0)
-        line(553, PINE)
+        line(553, CLAY)
         if number == 1:
-            edition_line(c, 198, 572, 'VIZANCIA   /   GRADES 6-8', PINE)
+            wordmark(c, left, 573, 21)
+            c.setFont('Bold', 9.5)
+            c.setFillColor(colors.HexColor(CLAY))
+            c.drawRightString(left+width, 569, 'STUDENT ACTIVITY    /    GRADES 6-8')
         else:
             text(f'0{number}     /     ' + section.upper(), 581, 9.6, 13, CLAY, 'Bold')
             text(heading, 533, 25, 32, PINE, 'Caslon')
             line(54)
-            text('Vizancia     /     Evidence to Action', 43, 9.5, 12, TEXT, 'Caslon-Italic')
+            text('vizancia.com/teachers     /     Evidence to Action', 43, 9.5, 12, NAVY)
 
     def side(key, label):
         c.bookmarkPage(key)
@@ -352,7 +367,7 @@ def build_pamphlet(name, publish):
     text('Should the school buy the system, run another test, try a timer or wait? Give a reason from the log.', 484)
     text('Dear garden club,', 416, 15, 20, PINE, 'Caslon-Italic')
     writing(392, 7)
-    text('What would you measure next, and why?', 187, 12, 17, PINE, 'Bold')
+    text('What would you measure next, and why?', 187, 12, 17, CLAY, 'Bold')
     writing(163, 3)
     c.restoreState()
 
@@ -376,7 +391,7 @@ def build_pamphlet(name, publish):
         y = 322 - i*77
         text(f'{record}    /    {volume} litres', y, 11.75, 16, INK, 'Bold')
         c.setLineWidth(.75)
-        c.setStrokeColor(colors.HexColor(PINE))
+        c.setStrokeColor(colors.HexColor(PINE if i else NAVY))
         for k in range(20):
             c.rect(left+k*16.5, y-42, 14, 14, stroke=1, fill=0)
     text('How many litres did the new system save in this test? Show how you worked it out.', 171)
@@ -385,11 +400,11 @@ def build_pamphlet(name, publish):
 
     begin(3, 'Question', 'Read the claim closely')
     text('A student reads this prepared AI reply about the same two beds.', 483)
-    text('“The AI system guarantees a 50% saving in every garden.”', 422, 20, 27, PINE, 'Caslon-Italic')
+    text('“The AI system guarantees a 50% saving in every garden.”', 422, 20, 27, NAVY, 'Caslon-Italic')
     text('Underline the part you can check with the squares. Circle any words that go beyond the test.', 335)
-    text('What can you say for certain?', 264, 12, 17, PINE, 'Bold')
+    text('What can you say for certain?', 264, 12, 17, CLAY, 'Bold')
     writing(243, 2)
-    text('What did the groundskeeper leave unmeasured?', 161, 12, 17, PINE, 'Bold')
+    text('What did the groundskeeper leave unmeasured?', 161, 12, 17, CLAY, 'Bold')
     writing(143, 2)
     text('Fictional records from S03 and S05', 73, 9, 12, TEXT)
     c.restoreState()

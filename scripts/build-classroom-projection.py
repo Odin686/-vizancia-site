@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build the no-input, offline classroom projection from the published page model."""
 from pathlib import Path
+from base64 import b64encode
 import json
 ROOT=Path(__file__).resolve().parents[1]
 d=json.loads((ROOT/'data/evidence-to-action-studio.json').read_text())
@@ -48,6 +49,9 @@ for n in range(1,5):
   add(n,'Independent first response',by['S13']['title'].replace('\n',' '),fields(by['S13'])+'\n\nPreserve the first response before discussion. The next slide is for after feedback.')
   add(n,'After discussion',by['S14']['title'].replace('\n',' '),fields(by['S14']),notes(n))
 template=(ROOT/'scripts/pdf_assets/classroom-projection.html.in').read_text()
-assert template.count('__SLIDES__')==1
+# Inline the site mark so saved classroom slides remain self-contained.
+mark = b64encode((ROOT/'assets/vizancia-mark.svg').read_bytes()).decode('ascii')
+assert template.count('__SLIDES__') == template.count('__MARK__') == 1
+template = template.replace('__MARK__', mark)
 (ROOT/'teachers/activity/index.html').write_text(template.replace('__SLIDES__',json.dumps(slides,ensure_ascii=False).replace('</','<\\/')))
 print('Built',len(slides),'slides across four sessions; no input, storage or live requests.')

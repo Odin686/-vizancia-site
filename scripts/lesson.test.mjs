@@ -48,3 +48,14 @@ test('Each PDF matches the publication manifest and the legacy link still works'
     }
   }
 });
+
+test('The homepage uses the 5.0 Campus and Learn captures plus the three existing guides', async () => {
+  const home = await readFile('index.html', 'utf8');
+  const hero = home.split('class="home-hero">')[1].split('</section>')[0];
+  const learn = home.split('id="learn-path"')[1].split('</section>')[0];
+  assert.ok(hero.includes('Understand AI.') && hero.includes('Think for yourself.'));
+  assert.ok(learn.includes('assets/characters/learn-guides-v2.png'));
+  for (const [section, name] of [[hero, 'ipad-campus'], [hero, 'iphone-learn'], [learn, 'ipad-learn'], [learn, 'iphone-learn']]) {
+    assert.ok(section.includes('assets/screenshots/5.0/' + name + '.webp'));
+  }
+});

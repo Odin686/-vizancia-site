@@ -1,0 +1,61 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+
+const data = async name => JSON.parse(await readFile('data/' + name + '.json', 'utf8'));
+const studio = await data('evidence-to-action-studio');
+const publication = await data('classroom-publication');
+const html = await readFile('teachers/activity/index.html', 'utf8');
+const slides = JSON.parse(html.match(/const slides=(.*?);let index/)[1]);
+
+test('All twelve original source records appear intact in the packet and projection', async () => {
+  const original = (await data('evidence-to-action')).case.sessions.flatMap(s => s.cards);
+  const records = studio.pages.flatMap(page => page.blocks).filter(b => b.type === 'source');
+  assert.equal(records.length, 12);
+  assert.equal(original.length, 12);
+  for (const {title, source, body} of original) {
+    assert.ok(records.some(b => b.label === title && b.source === source && b.text === body), title);
+    const slide = slides.find(s => s.title === title);
+    assert.equal(slide?.body, source + '\n\n' + body, title);
+    if (source.includes('Authored simulation')) assert.match(slide.kind, /Prepared AI/);
+  }
+});
+
+test('Page codes, session links and the answer sequence agree with the guide', async () => {
+  assert.equal(slides.length, publication.projectionSlides);
+  const teachers = await readFile('teachers/index.html', 'utf8');
+  for (const session of [1, 2, 3, 4]) {
+    const start = slides.findIndex(s => s.session === session);
+    assert.equal(slides[start].kind, 'Begin');
+    assert.ok(teachers.includes('href="activity/#' + (start + 1) + '"'));
+  }
+  assert.deepEqual(studio.pages.map(p => p.code),
+    ['T', 'S'].flatMap(prefix => Array.from({length: 15}, (_, i) => prefix + String(i).padStart(2, '0'))));
+  assert.deepEqual(slides.filter(s => s.notes).map(s => s.session), [2, 3, 4]);
+  assert.equal(slides.at(-2).notes, '');
+  assert.equal(slides.at(-2).title, studio.pages.at(-2).title);
+});
+
+test('Each PDF matches the publication manifest and the legacy link still works', async () => {
+  assert.deepEqual(publication.files.map(f => f.pages), [30, 15, 15]);
+  for (const entry of publication.files) {
+    const pdf = await readFile('teachers/activity/' + entry.file);
+    assert.equal(pdf.length, entry.sizeBytes);
+    assert.equal(createHash('sha256').update(pdf).digest('hex'), entry.sha256);
+    if (entry.pages === 30) {
+      assert.deepEqual(pdf, await readFile('teachers/activity/can-we-trust-this-pilot.pdf'));
+    }
+  }
+});
+
+test('The homepage uses the 5.0 Campus and Learn captures plus the three existing guides', async () => {
+  const home = await readFile('index.html', 'utf8');
+  const hero = home.split('class="home-hero">')[1].split('</section>')[0];
+  const learn = home.split('id="learn-path"')[1].split('</section>')[0];
+  assert.ok(hero.includes('Understand AI.') && hero.includes('Think for yourself.'));
+  assert.ok(learn.includes('assets/characters/learn-guides-v2.png'));
+  for (const [section, name] of [[hero, 'ipad-campus'], [hero, 'iphone-learn'], [learn, 'ipad-learn'], [learn, 'iphone-learn']]) {
+    assert.ok(section.includes('assets/screenshots/5.0/' + name + '.webp'));
+  }
+});

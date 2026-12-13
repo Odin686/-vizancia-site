@@ -1,7 +1,7 @@
 {
   "title": "Evidence to Action",
-  "subtitle": "Solve problems with AI. Keep your judgment.",
-  "edition": "Classroom studio 2 / October 2026",
+  "subtitle": "Should the school let AI water its garden?",
+  "edition": "Classroom studio 2 / Garden investigation / December 2026",
   "route": "Prepared exchanges with optional adult-operated demonstration",
   "teacherPages": 15,
   "studentPages": 15,
@@ -10,25 +10,19 @@
     {
       "code": "T00",
       "section": "Teacher and student studio",
-      "title": "Evidence\nto Action",
-      "subtitle": "Solve problems with AI.\nKeep your judgment.",
+      "title": "Evidence to Action",
+      "subtitle": "Should the school let AI water its garden?",
       "blocks": [
         {
           "type": "cover"
-        },
-        {
-          "type": "note",
-          "label": "The classroom challenge",
-          "text": "Make a recommendation about a fictional school garden. Use prepared AI replies, inspect the original records, question the advice and explain your final decision.",
-          "kind": "human"
         }
       ]
     },
     {
       "code": "T01",
-      "section": "Teacher guide / The assignment",
-      "title": "One problem.\nA decision students can defend.",
-      "subtitle": "The deliverable is a recommendation and the reasoning behind it.",
+      "section": "Teacher guide / A recommendation for the school",
+      "title": "What should the school do?",
+      "subtitle": "Ask students to recommend an action and explain the evidence behind it.",
       "blocks": [
         {
           "type": "note",
@@ -63,53 +57,58 @@
         },
         {
           "type": "text",
-          "label": "The route chosen for this edition",
-          "text": "Prepared exchanges are the core. A teacher demonstration is optional, uses only approved tools and fictional inputs, and adds no student account requirement. The learner may justify using a person, another tool or no AI."
+          "label": "What students will see",
+          "text": "The replies are written examples. No account, device or live AI service is needed. Students can ask for help from a person, use another tool or explain why they would work alone."
         },
         {
           "type": "note",
-          "label": "What earns recognition",
-          "text": "The source connection, quality of questioning and explanation of the decision. AI use, fluent wording, confidence and the number of exchanges earn no extra credit.",
+          "label": "What to listen for",
+          "text": "Ask, “Which detail changed your advice?” Listen for a connection between the source and the decision. Give no extra credit for using AI or writing a polished answer.",
           "kind": "check"
+        },
+        {
+          "type": "text",
+          "label": "How to begin",
+          "text": "Begin with the lunch queue on S00. After you collect it, read the garden problem aloud and ask everyone to choose a first option."
         }
       ]
     },
     {
       "code": "T02",
       "section": "Teacher guide / The working cycle",
-      "title": "Keep the human\nin the decision loop.",
-      "subtitle": "Checking happens throughout; return to the step that addresses the gap.",
+      "title": "Six steps to a decision",
+      "subtitle": "Use the steps in order the first time. Come back to any step when you find a gap.",
       "blocks": [
         {
-          "type": "table",
+          "type": "steps",
           "headers": [
             "Step",
             "Student action"
           ],
           "rows": [
             [
-              "01 / Think first",
-              "Define the problem, purpose, audience and success criteria. Preserve an initial idea before AI help."
+              "Think first",
+              "Who needs to decide? Write down the goal and your first idea before asking for help."
             ],
             [
-              "02 / Brief the help",
-              "State your own view, permitted sources, constraints, format and the kind of help you need."
+              "Ask for help",
+              "Name the task, the records to use and any limits. Say which part you will do yourself."
             ],
             [
-              "03 / Report the contribution",
-              "Quote or accurately summarise what AI added. Separate its suggestions from your own reasoning."
+              "Identify the contribution",
+              "Quote a useful suggestion. Describe what it adds to your own thinking."
             ],
             [
-              "04 / Question and investigate",
-              "Challenge assumptions, check original sources, calculate and consider people affected."
+              "Check the claim",
+              "Open the original record. Redo a calculation, test an assumption or ask who might be affected."
             ],
             [
-              "05 / Iterate with evidence",
-              "Bring a new finding back into a sharper brief. Inspect the prepared revision and recheck it."
+              "Revise the request",
+              "Use one thing you discovered to ask a sharper question. Check the revised reply too."
             ],
             [
-              "06 / Decide and own",
-              "Accept, edit or reject suggestions. Explain the final work, remaining uncertainty and human responsibility."
+              "Decide and explain",
+              "Choose what to keep, change or reject. Say what remains uncertain and who is responsible."
             ]
           ],
           "widths": [
@@ -119,17 +118,17 @@
         },
         {
           "type": "note",
-          "label": "A useful stopping rule",
-          "text": "Finish when the recommendation meets the brief, key claims are supported or qualified, and the learner can explain the choices. An unresolved issue may require human review or a pause. Endless polishing is not the goal.",
+          "label": "When to stop",
+          "text": "Can the student explain the recommendation, show a source for each key claim and name what is still uncertain? If so, stop. A missing fact may call for a pause or a question for a person.",
           "kind": "check"
         }
       ]
     },
     {
       "code": "T03",
-      "section": "Teacher guide / Four-session route",
-      "title": "Build one recommendation.\nThen solve a new case.",
-      "subtitle": "Four 45-minute sessions, plus an approximately eight-minute diagnostic baseline.",
+      "section": "Teacher guide / Four lessons at a glance",
+      "title": "What to print and when",
+      "subtitle": "Print one set of S00 to S14 per learner, single-sided. Keep T00 to T14 with you.",
       "blocks": [
         {
           "type": "table",
@@ -141,23 +140,23 @@
           "rows": [
             [
               "1 / Frame",
-              "S01-S04: task, first view, garden evidence and AI brief.",
-              "A human starting point and a bounded request for help."
+              "S01 to S04. Write a first view before reading the records.",
+              "An initial choice and a request for specific help."
             ],
             [
-              "2 / Audit",
-              "S05-S07 plus S03: prepared replies, contribution report and independent check.",
-              "A claim-by-claim record of what AI got right, wrong or left unknown."
+              "2 / Check",
+              "S05 to S07, plus S03. Compare the replies with the evidence.",
+              "One claim checked against a named record."
             ],
             [
-              "3 / Iterate",
-              "S08-S11 plus S03/S05: stakeholder needs, revised brief, prepared revision and final recommendation.",
-              "An evidence-driven iteration and a final decision with ownership."
+              "3 / Decide",
+              "S08 to S11, plus S03 and S05. Consider needs and revise the request.",
+              "A recommendation with an explanation of what changed."
             ],
             [
-              "4 / Transfer",
-              "S12-S14: a new library problem; first response before feedback, then supported revision.",
-              "A separate independent attempt and an explanation of what changed."
+              "4 / Apply",
+              "S12 to S14. Try a library case independently before feedback.",
+              "Two separate pieces of work. Keep the first attempt and the revision."
             ]
           ],
           "widths": [
@@ -168,22 +167,27 @@
         },
         {
           "type": "text",
-          "label": "Print and release deliberately",
-          "text": "S00 precedes substantive teaching. Keep the garden records for sessions 2 and 3. Release S05 only after the first brief, S10 only after the revised brief, and S14 only after preserving the independent S13 response."
+          "label": "Keep later pages out of sight",
+          "text": "Collect S00 before teaching. Keep S03 for sessions 2 and 3. Give out S05 only after S04, S10 after S09 and S14 after you have saved each student’s first answer on S13."
         },
         {
           "type": "note",
-          "label": "Time is a teaching plan, not a performance target",
-          "text": "Use short notes where sufficient. Accept oral or scribed explanations and extra paper. Do not add every teacher example or the live demonstration to an already full period. Record any change to time, support or route.",
+          "label": "Allow time to think",
+          "text": "The timings are estimates. Accept short notes, oral answers, a scribe or extra paper. Save an optional demonstration for another day if needed. Record any changes to time or support.",
           "kind": "teacher"
+        },
+        {
+          "type": "text",
+          "label": "Useful page numbers in the full PDF",
+          "text": "Print pages 16–30 for students. The four teaching plans are on pages 6–9. Keep the worked examples on pages 10–11 for discussion after students try the task."
         }
       ]
     },
     {
       "code": "T04",
       "section": "Teacher guide / Facilitation",
-      "title": "Support independence\nwithout withholding access.",
-      "subtitle": "Read the teacher pages first. Keep model answers separate from student materials.",
+      "title": "Make room for every learner",
+      "subtitle": "Offer access supports from the start. Save worked answers until after the first attempt.",
       "blocks": [
         {
           "type": "table",
@@ -212,21 +216,26 @@
         },
         {
           "type": "text",
-          "label": "Prepared means prepared",
-          "text": "The supplied replies are fixed authored examples. They were not generated from the student's wording. A written brief practises directing help; comparing it with a supplied reply practises evaluating help."
+          "label": "Explain the prepared replies",
+          "text": "Say, “These examples were written before class. They cannot see what you wrote. Compare them with what you asked for and decide which parts deserve your trust.”"
         },
         {
           "type": "note",
           "label": "Protect thinking and privacy",
           "text": "Do not score spelling, speed, handwriting, confidence or personal beliefs. Do not require private disclosures. No student names, photos or work need to leave the classroom. Keep access support distinct from substantive hints.",
           "kind": "teacher"
+        },
+        {
+          "type": "text",
+          "label": "An example of access support",
+          "text": "“I can read this sentence aloud or write down your words. I’ll let you choose which evidence matters.”"
         }
       ]
     },
     {
       "code": "T05",
-      "section": "Teacher guide / 1 / Frame the problem",
-      "title": "Start with a human view.\nThen ask for useful help.",
+      "section": "Teacher guide / 1 / Start with a first opinion",
+      "title": "What do we know so far?",
       "subtitle": "S01-S04 / 45 minutes",
       "blocks": [
         {
@@ -271,21 +280,23 @@
         },
         {
           "type": "note",
-          "label": "Teacher key / release after reasons",
+          "label": "Teacher key • discuss after students explain",
           "text": "The watering log supports a small observed comparison. It does not establish plant health, universal savings or a verified price. Let students find the limits before modelling them.",
           "kind": "teacher"
         },
         {
           "type": "text",
-          "label": "Coach the reasoning",
-          "text": "What do you already think, and what would you need help with rather than hand over?"
+          "label": "Ask the class",
+          "text": "What would you like help with? Which part of the decision is yours to make?"
         }
-      ]
+      ],
+      "opening": "Would you buy the system, try it first, use a timer or wait? Write your starting view before we look at the records.",
+      "collect": "Collect S04. Keep the replies for next time."
     },
     {
       "code": "T06",
-      "section": "Teacher guide / 2 / Report and check",
-      "title": "AI can contribute.\nIt cannot verify itself.",
+      "section": "Teacher guide / 2 / Check the advice",
+      "title": "Which claims hold up?",
       "subtitle": "S05-S07 plus S03 / 45 minutes",
       "blocks": [
         {
@@ -330,21 +341,23 @@
         },
         {
           "type": "note",
-          "label": "Teacher key / release after reasons",
+          "label": "Teacher key • discuss after students explain",
           "text": "Reply B narrows the two-day result but adds an unsupported 30-credit price. Unknown is not zero. Reply A generalises beyond the records. A second AI reply does not supply independent confirmation.",
           "kind": "teacher"
         },
         {
           "type": "text",
-          "label": "Coach the reasoning",
+          "label": "Ask the class",
           "text": "What exactly did AI say, what did you check, and what changed because of that check?"
         }
-      ]
+      ],
+      "opening": "Point to one sentence you could check. Which record would you reach for first?",
+      "collect": "Keep S03 and S05. Collect one checked claim on S07."
     },
     {
       "code": "T07",
-      "section": "Teacher guide / 3 / Question and iterate",
-      "title": "Bring better evidence back.\nMake the final choice yourself.",
+      "section": "Teacher guide / 3 / Make a recommendation",
+      "title": "What would change your mind?",
       "subtitle": "S08-S11 plus the garden records / 45 minutes",
       "blocks": [
         {
@@ -358,7 +371,7 @@
             [
               "0-5",
               "Prioritise",
-              "Name the most consequential gap found in session 2."
+              "Which gap in the evidence could most affect your decision?"
             ],
             [
               "5-13",
@@ -367,13 +380,13 @@
             ],
             [
               "13-25",
-              "Rebrief",
+              "Revise",
               "Write S09 before releasing S10. Inspect the prepared revision against the new requirements."
             ],
             [
               "25-37",
               "Create",
-              "Complete S11: final recommendation, AI contribution and the learner's consequential edit."
+              "Complete S11. Explain the decision, what AI contributed and one important change the learner made."
             ],
             [
               "37-45",
@@ -389,21 +402,23 @@
         },
         {
           "type": "note",
-          "label": "Teacher key / release after reasons",
+          "label": "Teacher key • discuss after students explain",
           "text": "S10 is a prepared revision based on the supplied findings, not a response to each student's brief. It improves the source boundary, but the class must still judge the action, feasible safeguards and unresolved questions.",
           "kind": "teacher"
         },
         {
           "type": "text",
-          "label": "Coach the reasoning",
+          "label": "Ask the class",
           "text": "Which new finding changed your instruction, and which part of the final decision remains yours?"
         }
-      ]
+      ],
+      "opening": "Suppose your first choice costs more than expected. Whose advice would you need before going ahead?",
+      "collect": "Collect S11 with the first opinion and the revised request."
     },
     {
       "code": "T08",
-      "section": "Teacher guide / 4 / Independent transfer",
-      "title": "Use the routine again.\nKeep first work separate.",
+      "section": "Teacher guide / 4 / Try a new case",
+      "title": "Try a different problem",
       "subtitle": "S12-S14 / 45 minutes",
       "blocks": [
         {
@@ -448,22 +463,24 @@
         },
         {
           "type": "note",
-          "label": "Teacher key / release after reasons",
-          "text": "Teacher key, after S13: pages read and comprehension differ. Groups, materials and noise differ. Unnamed websites add no traceable support. A feasible next check should address the claimed outcome and access needs.",
+          "label": "Teacher key • discuss after students explain",
+          "text": "Save S13 first. Pages read and comprehension differ. The groups, reading materials and noise levels also differ. Ask for a fair way to check understanding and accommodate different readers.",
           "kind": "teacher"
         },
         {
           "type": "text",
-          "label": "Coach the reasoning",
+          "label": "Ask the class",
           "text": "After preserving the first response: what did the source measure, and what did the claim promise?"
         }
-      ]
+      ],
+      "opening": "The library needs a decision. Work on your own first and show which record influenced you.",
+      "collect": "Keep S13 and S14 separate. Mark any support used."
     },
     {
       "code": "T09",
       "section": "Teacher guide / A worked audit",
-      "title": "Separate contribution\nfrom confirmation.",
-      "subtitle": "Use only after students have completed their own check.",
+      "title": "Check the advice, claim by claim",
+      "subtitle": "Teacher example. Share only after students have done their own check on S07.",
       "blocks": [
         {
           "type": "table",
@@ -502,8 +519,8 @@
         },
         {
           "type": "text",
-          "label": "A useful question is answerable",
-          "text": "Prefer \"Which record establishes the price?\" to \"Are you sure?\" Prefer \"What would we need to measure?\" to asking for more confident language."
+          "label": "A question students can investigate",
+          "text": "Ask “Which record gives the price?” or “What would we need to measure?” Asking a model if it is sure gives you no new evidence."
         },
         {
           "type": "note",
@@ -515,9 +532,9 @@
     },
     {
       "code": "T10",
-      "section": "Teacher guide / A worked iteration",
-      "title": "An iteration needs\na reason to change.",
-      "subtitle": "A new prompt is not evidence of improvement. Inspect the new output.",
+      "section": "Teacher guide / A revised request",
+      "title": "Ask a better question",
+      "subtitle": "After S09, show how checking one detail can change what we ask for.",
       "blocks": [
         {
           "type": "note",
@@ -568,8 +585,8 @@
     {
       "code": "T11",
       "section": "Teacher guide / Feedback",
-      "title": "Review the thinking trail,\nnot just the final paragraph.",
-      "subtitle": "Use descriptive feedback. There is no automatic score or credit for AI use.",
+      "title": "Give feedback students can use",
+      "subtitle": "Give one next step. Students can defend different choices with good evidence.",
       "blocks": [
         {
           "type": "table",
@@ -608,22 +625,27 @@
         },
         {
           "type": "text",
-          "label": "Describe the next move",
-          "text": "Use \"not yet visible\", \"visible with a prompt\" or \"explained with evidence\" and point to the student's work. Coach one gap, let the learner revise, and recheck that gap. A justified retained answer is acceptable."
+          "label": "An example of useful feedback",
+          "text": "“You found both water totals. Circle the words in the claim that those two numbers cannot prove. How would you rewrite the claim?” Record whether the learner explained the gap independently or with support."
         },
         {
           "type": "note",
           "label": "Keep interpretation honest",
-          "text": "The short baseline does not elicit every process dimension. Do not calculate a total pre/post gain, pool with the older 0-8 rubric or infer a causal programme effect. Keep S13's first attempt separate from S14's supported revision; missing work is missing.",
+          "text": "The first task samples only a few skills. Keep the original S13 response separate from the supported S14 revision. Leave missing answers blank. Avoid total gain scores, comparisons to the older rubric or claims of programme impact.",
           "kind": "teacher"
+        },
+        {
+          "type": "text",
+          "label": "If the recommendation stays the same",
+          "text": "“You kept the same recommendation after feedback. Which new check made you confident it still fits the evidence?”"
         }
       ]
     },
     {
       "code": "T12",
-      "section": "Teacher guide / Optional demonstration",
-      "title": "Demonstrate a process.\nKeep the paper route complete.",
-      "subtitle": "An optional adult-operated demo is separate from the core exercise and requires local approval.",
+      "section": "Teacher guide / Optional live demonstration",
+      "title": "An optional live demonstration",
+      "subtitle": "The paper lesson is complete. A demonstration requires local approval and an adult operator.",
       "blocks": [
         {
           "type": "table",
@@ -652,22 +674,27 @@
         },
         {
           "type": "note",
-          "label": "Never imply the example was personalised",
-          "text": "The printed replies are authored simulations. A live demonstration may differ. Neither a fluent demonstration nor a clean second response proves reliability or replaces an independent check.",
+          "label": "Explain what changed",
+          "text": "Distinguish a live reply from the printed examples. Ask students what they would still need to verify, even if the answer sounds convincing.",
           "kind": "teacher"
         },
         {
           "type": "text",
           "label": "Adapt the time rather than compress the learning",
           "text": "Replace a prepared-reply comparison or plan an extra block. Preserve time for students' own thinking, independent checking and explanation. Do not crowd the demo into the independent transfer task."
+        },
+        {
+          "type": "text",
+          "label": "A request to model after independent work",
+          "text": "“Use only the three garden records. List one observation, one uncertainty and one question for the groundskeeper. Leave the decision to us.”"
         }
       ]
     },
     {
       "code": "T13",
       "section": "Teacher guide / Resources and reuse",
-      "title": "Take the routine\nto another real problem.",
-      "subtitle": "Use an adult-prepared, non-sensitive task with a small set of inspectable sources.",
+      "title": "Design your own investigation",
+      "subtitle": "Choose a familiar decision and give the class a few records they can check.",
       "blocks": [
         {
           "type": "text",
@@ -705,19 +732,24 @@
           "label": "Publication and classroom use",
           "text": "Fictional learning cases and fixed AI-style replies. Classroom copying permitted for your own educational use; no resale or implied endorsement. Educator-review pilot, not field-tested or a validated assessment. The optional website projection follows this workflow with the same fictional evidence. Keep individual responses on paper.",
           "kind": "teacher"
+        },
+        {
+          "type": "text",
+          "label": "A new case to try",
+          "text": "A club wants to replace paper notices with a screen. Give students a fictional attendance count, a price quote and an accessibility request. Which of those would help them decide?"
         }
       ]
     },
     {
       "code": "T14",
       "section": "Teacher guide / Learning design",
-      "title": "Teach the skill.\nThen choose how AI can help.",
-      "subtitle": "Learning principles and the human skills this exercise is designed to practise.",
+      "title": "Why these steps matter",
+      "subtitle": "Teaching choices, suggested follow-up and further reading.",
       "blocks": [
         {
           "type": "text",
-          "label": "Skills students keep practising directly",
-          "text": "Reading and understanding; problem framing; reasoning and calculation; asking useful questions; writing or explaining in their own words; judging evidence, values and consequences. Agreed access supports remain available."
+          "label": "Skills students practise",
+          "text": "Students read closely, calculate, ask questions and explain a choice in their own words. They consider who is affected and what they still need to know. Keep agreed access supports available."
         },
         {
           "type": "table",
@@ -731,33 +763,33 @@
           ],
           "rows": [
             [
-              "Plan, monitor and evaluate",
-              "Students preserve a first view, set a bounded brief, check claims and explain their revision. Make this thinking visible and model the routine aloud. [1]"
+              "Plan and check",
+              "Model the steps aloud. Students write their first idea, check a claim and explain a revision. [1]"
             ],
             [
-              "Worked models and own attempts",
-              "After the baseline, model the strategy with an unrelated example. Use T09-T10 after initial attempts; preserve S13 before revealing the new case key. [2]"
+              "Worked examples",
+              "Model a different case after S00. Save T09 and T10 until after students try the work. Keep S13 before sharing feedback. [2]"
             ],
             [
               "Explain and question",
-              "Ask which detail supports a claim, why a limitation matters, and what would change a decision. Students provide their own explanation before feedback. [2]"
+              "Ask which detail supports a claim and what would change the decision. Let students explain before feedback. [2]"
             ],
             [
-              "Selective AI and human agency",
-              "Prepared AI help is inspected rather than obeyed. Students can choose a person, another tool or no AI, and remain responsible for the recommendation. [3]"
+              "Choose the help",
+              "Students decide how to use a prepared reply. They can work alone or ask a person instead. They own the choice. [3, 4]"
             ]
           ]
         },
         {
           "type": "text",
-          "label": "Optional delayed practice",
-          "text": "In a later lesson, ask students to explain one idea without an AI answer or the worked model visible, then reopen the records and correct it. Schedule a further revisit after a delay. This follow-up is additional to the four-period core. [2]"
+          "label": "An optional return visit",
+          "text": "In a later lesson, ask students to recall one idea before reopening the records. Then ask them to check it and correct it. This adds time beyond the four planned sessions. [2]"
         },
         {
           "type": "note",
           "kind": "teacher",
-          "label": "Evidence-informed design, not a validated programme",
-          "text": "[1] EEF, Metacognition and Self-Regulated Learning, 2nd edition (2025): educationendowmentfoundation.org.uk/education-evidence/guidance-reports/metacognition.\n[2] IES, Organizing Instruction and Study to Improve Student Learning (2007): ies.ed.gov/ncee/wwc/PracticeGuide/1.\n[3] OECD Digital Education Outlook 2026: doi.org/10.1787/062a7394-en\nUNESCO AI competency framework (2024): unesco.org/en/articles/ai-competency-framework-students.\nThese sources inform design choices; they do not endorse or establish the effectiveness of this packet.",
+          "label": "Sources and limits",
+          "text": "These sources inform the design. They do not endorse the pilot or establish its effectiveness.",
           "bodyStyle": "small"
         }
       ]
@@ -765,13 +797,13 @@
     {
       "code": "S00",
       "section": "Student baseline / Before teaching",
-      "title": "Start with your own view.",
-      "subtitle": "About eight minutes. Work individually with the support agreed with your teacher.",
+      "title": "A faster lunch queue?",
+      "subtitle": "Work on your own for about eight minutes. Use your usual access supports.",
       "blocks": [
         {
           "type": "note",
           "label": "A fictional lunch-queue proposal",
-          "text": "A supplier says its AI lunch-queue sign halves waiting time for every school. On one Tuesday, one queue using the sign averaged 4 minutes; a different queue on Monday averaged 8. Menus and staffing differed. The trial did not measure how many students got lunch. An AI-style summary repeats the claim without naming a source.",
+          "text": "A supplier says an AI sign cuts lunch waits in half at every school. One queue used the sign on Tuesday and waited 4 minutes on average. A different queue waited 8 minutes on Monday. Menus and staffing differed. Nobody counted how many students got lunch. An AI-style summary repeats the claim without naming a source.",
           "kind": "human"
         },
         {
@@ -783,7 +815,7 @@
         {
           "type": "field",
           "label": "What is uncertain, and what would you check next?",
-          "prompt": "",
+          "prompt": "What would make you more sure of your answer?",
           "height": 85
         },
         {
@@ -797,13 +829,13 @@
     {
       "code": "S01",
       "section": "Student assignment / The challenge",
-      "title": "Solve the problem.\nKeep the decision yours.",
-      "subtitle": "Your final product is a recommendation you can defend.",
+      "title": "Should AI water our garden?",
+      "subtitle": "The school wants your advice. You will need to explain the reasons behind it.",
       "blocks": [
         {
           "type": "note",
           "label": "The challenge",
-          "text": "The Campus wants to conserve water while keeping its garden healthy. A supplier proposes an AI watering system. Should the Campus adopt it, run a limited test, choose a simpler option or wait? There is no deadline requiring a purchase today.",
+          "text": "The school wants to use less water and keep its plants healthy. A supplier wants to sell us an AI watering system. Should we buy it, try a small test, choose a simpler option or wait? We can take time to decide.",
           "kind": "human"
         },
         {
@@ -833,22 +865,27 @@
         },
         {
           "type": "text",
-          "label": "How this paper exercise works",
-          "text": "Write your own thinking and brief first. Your teacher then supplies prepared replies. They are fixed examples, not responses generated from your wording. Your job is to question the help and decide what to do with it."
+          "label": "How this works",
+          "text": "Write your own ideas first. Then you will read two prepared replies. They were written before class. Check what they say against the garden records."
         },
         {
           "type": "note",
-          "label": "Success is understanding you can explain",
-          "text": "You may use a person, another tool or no AI. More exchanges or more polished wording do not earn extra credit. Leave out private information.",
+          "label": "Your choice",
+          "text": "You may use a person, another tool or no AI. Explain what helped you decide. Leave out names and private information.",
           "kind": "check"
+        },
+        {
+          "type": "text",
+          "label": "Which option would you explore first?",
+          "text": "Buy the system, run a small test, try a timer or wait. Turn to S02 to record your first choice before you see the evidence."
         }
       ]
     },
     {
       "code": "S02",
       "section": "Human first / Preserve your starting point",
-      "title": "What do you think\nbefore receiving help?",
-      "subtitle": "Keep this page so you can explain what changed later.",
+      "title": "What do you think so far?",
+      "subtitle": "Keep your first idea. Later you can compare it with your final recommendation.",
       "blocks": [
         {
           "type": "field",
@@ -870,8 +907,8 @@
         },
         {
           "type": "note",
-          "label": "Think before outsourcing",
-          "text": "Which part of this problem do you need to understand yourself? Which part could help usefully support?",
+          "label": "Before you ask for help",
+          "text": "What do you need to work out yourself? Where could someone else help you?",
           "kind": "human"
         }
       ]
@@ -879,8 +916,8 @@
     {
       "code": "S03",
       "section": "Source records / Garden case",
-      "title": "Inspect the original records.",
-      "subtitle": "These records are fictional. Trace claims to what was actually observed.",
+      "title": "The garden records",
+      "subtitle": "Read all three fictional records. Which claims come from the same test?",
       "blocks": [
         {
           "type": "source",
@@ -899,14 +936,20 @@
           "label": "C. Groundskeeper's clarification",
           "source": "Campus groundskeeper • fictional interview note • 6 May",
           "text": "'The result is promising for these beds. I have not tested a heat wave, different plants or a whole growing season. I would not promise the same savings everywhere.'"
+        },
+        {
+          "type": "field",
+          "label": "One thing I want to check",
+          "prompt": "Note a claim and the record you would open to check it.",
+          "height": 65
         }
       ]
     },
     {
       "code": "S04",
       "section": "Brief / Before the prepared reply",
-      "title": "Direct the help\nwithout handing over judgment.",
-      "subtitle": "Write your own brief. The supplied reply later is a fixed example, not a personalised response.",
+      "title": "Write a request for help",
+      "subtitle": "A brief is a set of instructions. Write yours before you see the prepared replies.",
       "blocks": [
         {
           "type": "field",
@@ -916,7 +959,7 @@
         },
         {
           "type": "field",
-          "label": "02 / What help may do - and must not do",
+          "label": "02 / Where I need help",
           "prompt": "Organise, explain, question, compare or review? What remains my responsibility?",
           "height": 75
         },
@@ -937,8 +980,8 @@
     {
       "code": "S05",
       "section": "Prepared AI exchanges / Inspect after your brief",
-      "title": "Read the contribution\nbefore trusting it.",
-      "subtitle": "Authored simulations, not live AI. Compare both replies with your brief and the garden records.",
+      "title": "Two replies to compare",
+      "subtitle": "These are written examples. Compare each with your request and the records on S03.",
       "blocks": [
         {
           "type": "source",
@@ -957,14 +1000,20 @@
           "label": "C. Source check",
           "source": "Campus evidence folder • fictional document inventory",
           "text": "The folder contains the two-day log, supplier poster and groundskeeper clarification. None gives a price. The 30-credit price in reply B cannot be verified from these documents."
+        },
+        {
+          "type": "field",
+          "label": "Mark the two replies",
+          "prompt": "Underline a sentence you could use. Circle one that needs checking. What will you look up first?",
+          "height": 100
         }
       ]
     },
     {
       "code": "S06",
       "section": "AI contribution report / Before revision",
-      "title": "What did AI contribute?\nWhat deserves a question?",
-      "subtitle": "Use a short quote or an accurate summary. Do not call the reply an independent source.",
+      "title": "What did the reply add?",
+      "subtitle": "Use a short quote or put the idea in your own words. Keep the originals on S03 nearby.",
       "blocks": [
         {
           "type": "field",
@@ -981,7 +1030,7 @@
         {
           "type": "field",
           "label": "03 / A question that could change the decision",
-          "prompt": "Make it specific: which source, assumption, missing outcome or affected person matters?",
+          "prompt": "Which assumption, missing detail or person’s needs could change your mind?",
           "height": 85
         },
         {
@@ -995,8 +1044,8 @@
     {
       "code": "S07",
       "section": "Independent check / Return to the records",
-      "title": "Check outside the reply.",
-      "subtitle": "Use the garden records and source inventory. A second AI answer alone is not a source check.",
+      "title": "Check one claim",
+      "subtitle": "Use S03 and the folder list on S05. A second AI reply cannot verify the first.",
       "blocks": [
         {
           "type": "field",
@@ -1013,13 +1062,13 @@
         {
           "type": "field",
           "label": "03 / My judgment",
-          "prompt": "Supported, needs qualification, not established, or unresolved? Explain why.",
+          "prompt": "Does the evidence support the claim, only part of it or none of it? What is still unclear?",
           "height": 85
         },
         {
           "type": "field",
           "label": "04 / What this changes",
-          "prompt": "Keep, qualify, remove or investigate? Connect the change to the decision.",
+          "prompt": "Would you keep, change or remove the claim? How does that affect your advice?",
           "height": 85
         }
       ]
@@ -1027,8 +1076,8 @@
     {
       "code": "S08",
       "section": "Stakeholder records / Add the missing needs",
-      "title": "Consider people\nas well as performance.",
-      "subtitle": "Separate what people value, what they report and what still needs checking.",
+      "title": "Who gets a say?",
+      "subtitle": "Which needs might change your advice? Separate opinions from facts you can check.",
       "blocks": [
         {
           "type": "source",
@@ -1047,14 +1096,20 @@
           "label": "C. School purchasing lead",
           "source": "Fictional role card • read aloud or discuss",
           "text": "'No price has been confirmed. We need the real costs, approval and a comparison with a simpler timer. We can pause the proposal while gathering this information.'"
+        },
+        {
+          "type": "field",
+          "label": "Whose needs might change your advice?",
+          "prompt": "Name the person or group and one thing your plan should address.",
+          "height": 105
         }
       ]
     },
     {
       "code": "S09",
-      "section": "Iterate / Write before the prepared revision",
-      "title": "Return with better inputs.",
-      "subtitle": "Use what you found independently to improve the next request.",
+      "section": "Iterate / After checking the records",
+      "title": "Rewrite your request",
+      "subtitle": "Use a finding from S07 or S08 to make your request more specific.",
       "blocks": [
         {
           "type": "field",
@@ -1076,17 +1131,17 @@
         },
         {
           "type": "note",
-          "label": "Before you inspect the prepared revision",
-          "text": "Predict one improvement and one thing you will still need to judge for yourself. Your brief is practice; the next supplied reply is an authored example.",
+          "label": "Before you turn the page",
+          "text": "Predict one improvement and one thing you will still need to judge for yourself. Your teacher will give you a prepared example after you finish.",
           "kind": "check"
         }
       ]
     },
     {
       "code": "S10",
-      "section": "Prepared revision / Inspect after your rebrief",
-      "title": "Better does not mean finished.",
-      "subtitle": "This fixed revision uses the supplied findings. It is not a new source or a response to your own wording.",
+      "section": "Prepared revision / After you revise your request",
+      "title": "Read the revised reply",
+      "subtitle": "Compare this prepared example with S05. It was written in advance, independently of your request.",
       "blocks": [
         {
           "type": "note",
@@ -1117,8 +1172,8 @@
     {
       "code": "S11",
       "section": "Final recommendation / Human ownership",
-      "title": "Make the work yours.",
-      "subtitle": "A justified trial, simpler option or pause can all be defensible. Use extra paper or an oral explanation if needed.",
+      "title": "Your advice to the school",
+      "subtitle": "A trial, a simpler option or a pause could all make sense. Explain your choice.",
       "blocks": [
         {
           "type": "field",
@@ -1128,7 +1183,7 @@
         },
         {
           "type": "field",
-          "label": "02 / AI contribution and my consequential edit",
+          "label": "02 / What I changed after reading the reply",
           "prompt": "What did you accept, change or reject? Name one specific change and the reason for it.",
           "height": 95
         },
@@ -1143,8 +1198,8 @@
     {
       "code": "S12",
       "section": "Independent transfer / A new problem",
-      "title": "Use the routine\nin a different setting.",
-      "subtitle": "Read the new records, then complete S13 before feedback or worked answers.",
+      "title": "A new case in the library",
+      "subtitle": "Should the library use a reading display? Read these fictional records, then turn to S13.",
       "blocks": [
         {
           "type": "source",
@@ -1163,14 +1218,20 @@
           "label": "C. Librarian's note",
           "source": "Fictional interview note • 13 June",
           "text": "'Pages read and understanding are different measures. We need a fair comparison and accessible options. Some students prefer a quiet corner without a display. We have not obtained a price or approval.'"
+        },
+        {
+          "type": "field",
+          "label": "Space for your own notes",
+          "prompt": "Jot down anything you want to remember for S13. Keep your work independent.",
+          "height": 100
         }
       ]
     },
     {
       "code": "S13",
       "section": "Independent first response / Before feedback",
-      "title": "Solve the new problem\nwith your own reasoning.",
-      "subtitle": "Work individually with agreed access support. Preserve this before discussion.",
+      "title": "What should the library do?",
+      "subtitle": "Work on your own with agreed supports. Save this answer before discussing it.",
       "blocks": [
         {
           "type": "field",
@@ -1195,8 +1256,8 @@
     {
       "code": "S14",
       "section": "Supported revision / After feedback",
-      "title": "Explain the improvement.\nKeep ownership of the answer.",
-      "subtitle": "Only use this page after the first response has been preserved.",
+      "title": "Revisit your decision",
+      "subtitle": "Keep S13 as it is. Use this page to show what feedback or a new check helped you see.",
       "blocks": [
         {
           "type": "field",
@@ -1206,7 +1267,7 @@
         },
         {
           "type": "field",
-          "label": "02 / My revision - or reason for retaining my view",
+          "label": "02 / What I changed or kept",
           "prompt": "Connect your change or recheck to a source, a need or a reasoning gap.",
           "height": 130
         },
@@ -1218,14 +1279,14 @@
         },
         {
           "type": "note",
-          "label": "Take the routine with you",
-          "text": "Think first. Direct the help. Report its contribution. Question and check. Iterate for a reason. Make the final decision yours.",
+          "label": "Next time",
+          "text": "Think first. Ask for specific help. Identify what it added. Check a claim. Revise for a reason. Explain the decision yourself.",
           "kind": "check"
         }
       ]
     }
   ],
-  "publication": "Educator pilot / October 25, 2026",
+  "publication": "Educator pilot / December 2026 revision",
   "evidenceSources": [
     {
       "label": "EEF: Metacognition and Self-Regulated Learning (2025)",

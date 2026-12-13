@@ -1,46 +1,7 @@
 /*
- * Vizancia website measurement consent, v7.
- * Google Consent Mode v2, strict opt-in. Plain ES5, no dependencies, no innerHTML.
- *
- * Tag IDs
- *   GA4 property "Vizancia" 545697150, stream "Vizancia Website": G-Z5P9FY92DE
- *   Google Ads 113-359-6517, Google tag: AW-18320211414 (served by the same gtag.js load)
- *   GA4 events: app_store_click, play_store_click, vizancia_engaged_visit.
- *   GA4 generates ads_conversion_engagement from vizancia_engaged_visit for Ads.
- *
- * Rules enforced by this file (scripts/privacy.test.mjs checks them in CI)
- *   1. The first dataLayer entry is a consent default that denies ad_storage, ad_user_data,
- *      ad_personalization, analytics_storage, functionality_storage and personalization_storage
- *      (security_storage granted, wait_for_update 500).
- *   2. Global Privacy Control (navigator.globalPrivacyControl === true) is a refusal: no Google
- *      script is loaded, no notice is shown, the stored choice is neither read nor written, no
- *      event is sent, and a saved acceptance is never honoured. Only the plain "Website privacy"
- *      link renders.
- *   3. The legacy key vizancia_google_ads_consent is removed and never reused.
- *   4. The visitor's choice lives in localStorage under vizancia_consent_v2 as
- *      {accepted: boolean, savedAt: number}, valid for 180 days. Blocked storage behaves like "no choice yet".
- *   5. STRICT MODE: gtag.js is not loaded and no event is pushed until measurement is on.
- *      Measurement is on only when not GPC and (a saved accepted:true exists, or the visitor
- *      clicks "Accept measurement" on this page).
- *   6. enableMeasurement pushes consent update (ad_storage, ad_user_data, analytics_storage
- *      granted; ad_personalization stays denied), injects gtag.js once, then pushes
- *      gtag('js'), config G-Z5P9FY92DE (allow_ad_personalization_signals:false,
- *      allow_google_signals:false, cookie_expires 33696000, cookie_update:false) and config
- *      AW-18320211414 (allow_ad_personalization_signals:false).
- *   7. disableMeasurement pushes consent update with all four keys denied and expires the
- *      first-party Google cookies (_ga, _gid, _gat, _gcl_au, _gcl_aw, _gcl_gs, _ga_*) for the
- *      current hostname and the apex domain, path=/. No other cookie is touched. GA4 is disabled
- *      immediately, then a tagged page reloads to unload Google's running scripts.
- *   8. One capturing click listener on document records app_store_click (apps.apple.com) and
- *      play_store_click (play.google.com) with link_url, placement and transport_type 'beacon',
- *      and only while measurement is on.
- *   9. The notice (#privacy-notice) renders on DOMContentLoaded only when not GPC and no
- *      stored choice exists. It never takes focus: no autofocus, no focus() calls, no dialog role.
- *  10. The "Website privacy" link (#privacy-choices-button) is appended once. When not GPC it
- *      reopens the notice without duplicating it; under GPC it is a plain link to the policy.
- *  11. Only the UI rendering waits for DOMContentLoaded. Consent defaults, legacy-key removal,
- *      stored-choice application and the click listener run synchronously in <head>.
- *  12. Personalised advertising, remarketing audiences and Google Signals are never enabled.
+ * Vizancia website measurement consent, v8. Google Consent Mode v2.
+ * Synchronous denied defaults. Only the listed marketing pages may load
+ * Google's tag after a separate adult choice. See scripts/privacy.test.mjs.
  */
 (function () {
   'use strict';
@@ -60,12 +21,11 @@
   var visibleSince = null;
   var visibleMs = 0;
   var engagementSent = false;
-  var NOTICE_TEXT = 'We use Google Analytics and Google Ads conversion measurement to see how ' +
-    'people find and engage with this site and whether they continue to the App Store or Google Play. ' +
-    'Google measurement stays off unless you accept. We save either choice in this browser for 180 days. ' +
-    'No personalised advertising. ';
+  var NOTICE_TEXT = 'Optional Google Analytics and Google Ads cookies measure visits and store clicks. ' +
+    'Google receives page, device and IP information. No personalised ads. ' +
+    'Under 18 or sharing a browser? Choose essential only. We remember your choice for 180 days. ';
 
-  // 1. dataLayer, gtag stub and the consent default come before anything else.
+  // dataLayer, gtag stub and the consent default come before anything else.
   window.dataLayer = window.dataLayer || [];
   if (typeof window.gtag !== 'function') {
     window.gtag = function () { window.dataLayer.push(arguments); };
@@ -83,18 +43,24 @@
     wait_for_update: 500
   });
 
-  // 2. Global Privacy Control is a refusal that overrides everything, including a saved acceptance.
+  // Global Privacy Control is a refusal that overrides everything, including a saved acceptance.
   var gpc = typeof navigator !== 'undefined' && navigator !== null && navigator.globalPrivacyControl === true;
 
-  // 3. The pre-September-13 preference is removed and never reused.
+  // The pre-September-13 preference is removed and never reused.
   try { window.localStorage.removeItem(LEGACY_KEY); } catch (error) { /* storage blocked */ }
 
   var measurementOn = false;
   var tagInjected = false;
-  var publicOrigin = /^(?:www\.)?vizancia\.com$/i.test(window.location.hostname);
+  var publicOrigin = /^https:\/\/(?:www\.)?vizancia\.com$/.test(window.location.origin);
+  // Use an allowlist so new pages, classroom activities and form pages are private by default.
+  var canMeasure = publicOrigin && [
+    '/', '/index.html', '/about.html', '/releases.html',
+    '/parents/', '/parents/index.html', '/homeschool/', '/homeschool/index.html'
+  ].indexOf(window.location.pathname) !== -1;
+  var expiryTimer = null;
   window['ga-disable-' + GA4_ID] = true;
 
-  // 4. Stored choice helpers. Blocked storage behaves like "no choice yet".
+  // Stored choice helpers. Blocked storage behaves like "no choice yet".
   function readChoice() {
     if (gpc) return null;
     try {
@@ -102,6 +68,8 @@
       if (!raw) return null;
       var parsed = JSON.parse(raw);
       if (!parsed || typeof parsed.accepted !== 'boolean') return null;
+      // Keep old refusals. An earlier opt-in did not include the adult declaration.
+      if (parsed.accepted && parsed.adultChoice !== true) return null;
       if (typeof parsed.savedAt !== 'number' || !isFinite(parsed.savedAt) ||
           parsed.savedAt > Date.now() || Date.now() - parsed.savedAt >= CHOICE_MAX_AGE) return null;
       return parsed;
@@ -111,9 +79,11 @@
   }
 
   function saveChoice(accepted) {
-    if (gpc) return;
+    if (gpc || navigator.globalPrivacyControl === true || !canMeasure) return;
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ accepted: accepted === true, savedAt: Date.now() }));
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        accepted: accepted === true, adultChoice: accepted === true, savedAt: Date.now()
+      }));
     } catch (error) {
       // A failed refusal write must not leave an old saved acceptance behind.
       if (!accepted) {
@@ -122,9 +92,12 @@
     }
   }
 
-  // 6. Turn measurement on: consent update, then one gtag.js load and both config calls.
+  // Turn measurement on: consent update, then one gtag.js load and both config calls.
   function enableMeasurement() {
-    if (gpc || !publicOrigin) return;
+    if (!canMeasure || gpc || navigator.globalPrivacyControl === true) return;
+    var saved = readChoice();
+    if (!saved || !saved.accepted) return;
+    scheduleExpiry(saved);
     window['ga-disable-' + GA4_ID] = false;
     measurementOn = true;
     gtag('consent', 'update', {
@@ -151,6 +124,14 @@
     resumeEngagement();
   }
 
+  // Browsers cap individual timers at about 25 days. Re-read storage at
+  // each checkpoint, on restore and before sending our own events.
+  function scheduleExpiry(saved) {
+    window.clearTimeout(expiryTimer);
+    var remaining = saved.savedAt + CHOICE_MAX_AGE - Date.now();
+    expiryTimer = window.setTimeout(refreshChoice, Math.min(remaining, 2147483647));
+  }
+
   // Qualify an engaged visit after ten consented seconds while the page is visible.
   // Background time and time before consent do not count. Send once per document,
   // only to GA4; the account's custom-event rule supplies the imported Ads event.
@@ -166,7 +147,7 @@
     visibleSince = Date.now();
     engagementTimer = window.setTimeout(function () {
       pauseEngagement();
-      if (navigator.globalPrivacyControl === true) { refreshChoice(); return; }
+      refreshChoice();
       if (!measurementOn || document.visibilityState === 'hidden') return;
       if (visibleMs < ENGAGEMENT_MS) { resumeEngagement(); return; }
       engagementSent = true;
@@ -180,13 +161,15 @@
 
   document.addEventListener('visibilitychange', function () {
     pauseEngagement();
+    if (measurementOn) refreshChoice();
     resumeEngagement();
   });
 
-  // 7. Turn measurement off and expire the first-party Google cookies this site can control.
+  // Turn measurement off and expire the first-party Google cookies this site can control.
   function disableMeasurement() {
     pauseEngagement();
     visibleMs = 0;
+    window.clearTimeout(expiryTimer);
     measurementOn = false;
     window['ga-disable-' + GA4_ID] = true;
     gtag('consent', 'update', {
@@ -230,7 +213,7 @@
     }
   }
 
-  // 8. Store-click measurement. Nothing happens until measurement is on.
+  // Store-click measurement. Nothing happens until measurement is on.
   function tagName(node) {
     return node && node.tagName ? String(node.tagName).toLowerCase() : '';
   }
@@ -262,6 +245,7 @@
   }
 
   document.addEventListener('click', function (event) {
+    if (measurementOn) refreshChoice();
     if (!measurementOn) return;
     var anchor = closestAnchor(event.target);
     if (!anchor) return;
@@ -275,7 +259,7 @@
     });
   }, true);
 
-  // 9. Notice UI. Built with createElement only; never takes focus.
+  // Notice UI. Built with createElement only; never takes focus.
   function removeNotice() {
     var notice = document.getElementById('privacy-notice');
     if (notice && notice.parentNode) notice.parentNode.removeChild(notice);
@@ -290,9 +274,16 @@
     return button;
   }
 
-  function renderNotice() {
-    if (gpc || !publicOrigin) return;
-    if (document.getElementById('privacy-notice')) return;
+  function renderNotice(fromLink) {
+    if (gpc || !canMeasure || navigator.globalPrivacyControl === true) return;
+    var existing = document.getElementById('privacy-notice');
+    if (existing) {
+      if (fromLink) {
+        document.body.appendChild(existing);
+        existing.scrollIntoView({ block: 'nearest' });
+      }
+      return;
+    }
     if (!document.body) return;
 
     var notice = document.createElement('div');
@@ -312,23 +303,41 @@
 
     var actions = document.createElement('div');
     actions.className = 'privacy-notice-actions';
-    actions.appendChild(makeButton('privacy-notice-accept', 'Accept measurement', function () {
-      saveChoice(true);
-      enableMeasurement();
-      removeNotice();
-    }));
     actions.appendChild(makeButton('privacy-notice-decline', 'Essential only', function () {
       saveChoice(false);
       disableMeasurement();
       removeNotice();
     }));
+    actions.appendChild(makeButton('privacy-notice-accept', 'I’m 18+ and accept', function () {
+      saveChoice(true);
+      enableMeasurement();
+      if (!measurementOn) {
+        var status = document.getElementById('privacy-status');
+        if (!status) {
+          status = document.createElement('p');
+          status.id = 'privacy-status';
+          status.setAttribute('role', 'status');
+          notice.appendChild(status);
+        }
+        status.textContent = 'Measurement stays off because consent could not be confirmed.';
+        return;
+      }
+      removeNotice();
+    }));
 
     notice.appendChild(text);
     notice.appendChild(actions);
-    document.body.appendChild(notice);
+    // An in-flow choice never covers a focused control or a small screen.
+    var main = document.getElementById('main-content');
+    if (!fromLink && main && main.firstElementChild) {
+      main.insertBefore(notice, main.firstElementChild.nextSibling);
+    } else {
+      document.body.appendChild(notice);
+      if (fromLink) notice.scrollIntoView({ block: 'nearest' });
+    }
   }
 
-  // 10. Persistent "Website privacy" link, appended once.
+  // Persistent "Website privacy" link, appended once.
   function renderPrivacyLink() {
     if (document.getElementById('privacy-choices-button')) return;
     if (!document.body) return;
@@ -337,30 +346,35 @@
     link.className = 'privacy-choices-button';
     link.href = POLICY_HREF;
     link.textContent = 'Website privacy';
-    if (!gpc && publicOrigin) {
+    if (!gpc && canMeasure) {
       link.addEventListener('click', function (event) {
         event.preventDefault();
-        renderNotice();
+        renderNotice(true);
       });
     }
-    document.body.appendChild(link);
+    var choices = document.getElementById('website-choices') || document.createElement('div');
+    choices.id = 'website-choices';
+    choices.appendChild(link);
+    if (!choices.parentNode) document.body.appendChild(choices);
   }
 
   function renderUi() {
     renderPrivacyLink();
-    if (!gpc && !readChoice()) renderNotice();
+    if (canMeasure && !gpc && !readChoice()) renderNotice(false);
   }
 
-  // 5 and 11. Apply a saved acceptance synchronously; defer only the UI.
+  // Apply a saved acceptance synchronously; defer only the UI.
   var choice = readChoice();
   if (choice && choice.accepted === true) enableMeasurement();
-  else clearGoogleCookies();
+  else if (publicOrigin) clearGoogleCookies();
 
   // A refusal in another tab, or a restored page, must stop a previously loaded tag too.
   function refreshChoice() {
     gpc = navigator.globalPrivacyControl === true;
     var current = readChoice();
-    if (measurementOn && (gpc || !current || !current.accepted)) disableMeasurement();
+    if (!measurementOn) return;
+    if (!current || !current.accepted) disableMeasurement();
+    else scheduleExpiry(current);
   }
   window.addEventListener('storage', function (event) {
     if (event.key === STORAGE_KEY || event.key === null) refreshChoice();

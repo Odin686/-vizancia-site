@@ -62,6 +62,6 @@
 
   <g filter="url(#device-shadow)">
     <rect x="828" y="40" width="322" height="550" rx="42" fill="#FFFFFF" fill-opacity=".13" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="2"/>
-    <image href="screenshots/campus/campus-ipad.jpg" x="846" y="58" width="286" height="514" preserveAspectRatio="xMidYMid slice" clip-path="url(#campus-screen)"/>
+    <image href="screenshots/5.0/iphone-campus.webp" x="846" y="58" width="286" height="514" preserveAspectRatio="xMidYMid slice" clip-path="url(#campus-screen)"/>
   </g>
 </svg>

@@ -114,8 +114,8 @@ body.campus-page::before {
 
 .campus-hero-screen {
   position: relative;
-  width: min(440px, 100%);
-  justify-self: end;
+  width: min(292px, 100%);
+  justify-self: center;
   margin: 0;
   padding: 10px;
   border: 1px solid rgba(255,255,255,.2);
@@ -138,7 +138,7 @@ body.campus-page::before {
 .campus-hero-shot {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 720 / 1565;
   border-radius: 22px;
   background: #121632;
 }
@@ -222,14 +222,14 @@ body.campus-page::before {
   color: var(--campus-purple-dark);
   font: 900 .76rem "Nunito", sans-serif;
 }
-.campus-step:nth-child(2) > span { background: #e4f9fc; color: #087f92; }
-.campus-step:nth-child(3) > span { background: #fff0ec; color: #b94e39; }
+.campus-step:nth-child(2) > span { background: #e4f9fc; color: #07687a; }
+.campus-step:nth-child(3) > span { background: #fff0ec; color: #a53c28; }
 .campus-step h3 { margin: 0 0 9px; font-size: 1.2rem; }
 .campus-step p { margin: 0; font-size: .92rem; }
 
 .campus-world-section { background: var(--campus-navy); color: #cdd4e8; }
 .campus-world-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(340px, .98fr); gap: 54px; align-items: center; }
-.campus-world-image { width: min(100%, 590px); margin: 0; padding: 11px; border: 1px solid rgba(255,255,255,.15); border-radius: 27px; background: rgba(255,255,255,.08); box-shadow: 0 25px 70px rgba(0,0,0,.25); }
+.campus-world-image { width: min(100%, 298px); justify-self: center; margin: 0; padding: 11px; border: 1px solid rgba(255,255,255,.15); border-radius: 27px; background: rgba(255,255,255,.08); box-shadow: 0 25px 70px rgba(0,0,0,.25); }
 .campus-world-image img { display: block; width: 100%; height: auto; border-radius: 19px; }
 .campus-world-copy h2 { color: #fff; }
 .campus-world-copy > p:not(.pro-kicker) { margin: 19px 0 0; }
@@ -268,10 +268,10 @@ body.campus-page::before {
 .campus-screen-card figcaption { padding: 15px 17px 17px; }
 .campus-screen-card strong { display: block; color: var(--pro-ink); font: 900 .96rem "Nunito", sans-serif; }
 .campus-screen-card span { display: block; margin-top: 3px; color: #68748a; font-size: .78rem; line-height: 1.5; }
-.campus-scroll-hint { margin: 12px 4px 0; color: #6c778c; font-size: .78rem; font-weight: 800; text-align: right; }
+.campus-scroll-hint { margin: 12px 4px 0; color: #505f75; font-size: .78rem; font-weight: 800; text-align: right; }
 .campus-screen-cta { display: flex; align-items: center; justify-content: space-between; gap: 26px; margin-top: 30px; padding: 23px 25px; border: 1px solid #dbe3ef; border-radius: 19px; background: #f5f7ff; }
 .campus-screen-cta strong { display: block; color: var(--pro-ink); font: 900 .98rem "Nunito", sans-serif; }
-.campus-screen-cta span { display: block; margin-top: 3px; color: #66748a; font-size: .82rem; line-height: 1.5; }
+.campus-screen-cta span { display: block; margin-top: 3px; color: #526179; font-size: .82rem; line-height: 1.5; }
 .campus-screen-cta .campus-button { flex: 0 0 auto; }
 
 .campus-principles-section { border-block: 1px solid #e1e6ee; background: #fff; }
@@ -321,7 +321,7 @@ body.campus-page::before {
   .campus-faq-layout,
   .campus-download-panel,
   .campus-heading-wide { grid-template-columns: 1fr; }
-  .campus-hero-screen { width: min(520px, 96%); justify-self: center; }
+  .campus-hero-screen { width: min(292px, 96%); justify-self: center; }
   .campus-step-grid { grid-template-columns: 1fr; }
   .campus-step { min-height: 0; }
   .campus-step > span { margin-bottom: 30px; }

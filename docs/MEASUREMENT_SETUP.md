@@ -22,6 +22,27 @@ Control keep measurement disabled. Google Signals and personalised-advertising
 signals remain disabled. Preview and localhost origins never load production
 tags.
 
+## Page and audience limits
+
+The v8 allowlist covers only the homepage, About, Releases, Parents and Homeschool
+on the two production HTTPS origins. Keep the tag off forms, the Learning Hub,
+teacher materials, Campus, Learn, privacy, support and Sandbox pages. New
+routes are excluded by default. A previous adult choice does not override
+the page list. These exclusions and renewed opt-in affect measured traffic.
+
+Visitors can choose **Essential only** or declare they are 18 or older and
+accept measurement. On shared browsers, choose Essential only. This is a
+self-declaration. It does not establish a visitor’s age or parental permission.
+The choice expires after 180 days. An old acceptance without the declaration
+requires a new choice. Old refusals still apply. Blocked storage keeps the tag off.
+The homepage footer control reopens the options. Withdrawal clears eligible
+first-party cookies and reloads a tagged page. A choice applies to one origin.
+
+Review the actual Google account configuration, enhanced measurement, URL
+redaction, consent settings, retention and campaigns before deployment.
+Do not include personal data in URLs. Run real event checks with authorized
+adult test traffic only. No student measurement is required.
+
 ## Events and conversion goals
 
 | Event | Meaning | Google Ads use |
@@ -59,9 +80,9 @@ and save the matching GA4 rule as part of the same rollout.
 
 1. Run `npm run build`. The privacy tests verify consent, refusal, GPC,
    withdrawal, production-host restrictions and visible-time qualification.
-2. Verify the live page loads `privacy-consent.js?v=7` after Pages finishes.
+2. Verify the live page loads `privacy-consent.js?v=8` after Pages finishes.
 3. In a browser without measurement blockers, connect Tag Assistant to
-   `https://vizancia.com/`. Choose **Accept measurement** and keep the page
+   `https://vizancia.com/`. Choose **I’m 18+ and accept** and keep the page
    visible for ten seconds. Verify both tag destinations and the
    `vizancia_engaged_visit` event. In GA4 Realtime/DebugView, verify the derived
    `ads_conversion_engagement` event as well.
@@ -78,12 +99,9 @@ make that scanner pass. A real post-consent event check is still required.
 
 ## App measurement and privacy wording
 
-Reviewed October 17, 2026. The earlier October 6 no-SDK observation described
-historical 4.2 source and is superseded for the iOS 4.3 candidate. The candidate
-includes FirebaseCore and FirebaseAnalyticsCore 12.19.2 and the `vizancia-ios`
-configuration for bundle `ca.vizancia.app`. It has not been uploaded or submitted;
-Apple's public metadata still shows 4.2. Android source and delivery need their
-own review.
+Reviewed December 13, 2026. The iOS 5.0 source includes FirebaseCore and
+FirebaseAnalyticsCore 12.19.2. The public store evidence and separate Android
+source review are recorded in `data/app-releases.json`.
 
 The iOS Analytics property is `545830472`, stream `16052353335`. It is separate
 from website property `545697150`. A configured iOS conversion action or a
@@ -92,15 +110,18 @@ No live eligible-adult receipt has been verified. Do not bypass adult consent
 or exclude these unmeasured users from the disclosure simply to populate reports.
 
 The iOS client is default-off and configures Firebase only for eligible consent:
-completed onboarding, high grade band, one learner profile, Classroom Mode off,
+completed onboarding, Adult / Lifelong Learner, one learner profile, Classroom Mode off,
 and a separate 18+ declaration of use only for the adult's own learning on a
-personal device. Younger bands, multiple profiles and Classroom Mode exclude
-collection. Only fixed five-tab screen names and SDK technical/lifecycle metadata
-are allowed; no learning records, written text, grade band or profile ID is sent.
+personal device. Multiple profiles and Classroom Mode suspend collection.
+Choosing any school level withdraws consent. A return to the adult level
+requires fresh confirmation. The app records five fixed tab names and SDK
+technical data after consent. Additional automatic screen views may occur
+on iOS 5.0. Keep this caveat until the distributed version is verified.
+Learning records, written text, grade level and local IDs are excluded.
 Withdrawal stops collection and writes a local denial before saving the profile.
 Reset All Progress preserves consent preferences and is not server-side deletion.
 
-The app property was reviewed at 2-month event retention, 14-month user retention,
+The October 17, 2026 app property review recorded 2-month event retention, 14-month user retention,
 reset on new activity on, Google signals off and granular location/device data
 on. Aggregated reports have separate retention. These values must not be copied
 to the website-property disclosure without checking that property's settings.

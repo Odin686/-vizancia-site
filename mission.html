@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <!-- Website consent notice and opt-in Google measurement (assets/privacy-consent.js) -->
-    <script src="assets/privacy-consent.js?v=7"></script>
+    <script src="assets/privacy-consent.js?v=8"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Our Mission | Vizancia | AI Literacy for Everyone</title>
@@ -19,8 +19,8 @@
     <link rel="canonical" href="https://vizancia.com/mission.html">
     <link rel="icon" href="/assets/app-icon.png" type="image/png">
     <link rel="apple-touch-icon" href="/assets/app-icon.png">
-    <link rel="stylesheet" href="styles.css?v=7">
-    <link rel="stylesheet" href="assets/privacy-consent.css?v=5">
+    <link rel="stylesheet" href="styles.css?v=20261213">
+    <link rel="stylesheet" href="assets/privacy-consent.css?v=6">
     <style>
         /* ── Mission-Specific Styles ── */
         .mission-hero {
@@ -307,7 +307,7 @@
 </head>
 <body>
 
-<!-- Navigation -->
+<a class="learning-skip" href="#main-content">Skip to content</a>
 <nav id="navbar">
     <div class="nav-inner">
         <a href="index.html" class="logo" style="text-decoration:none;">Vizancia</a>
@@ -317,7 +317,7 @@
         <div class="nav-links" id="navLinks">
             <a href="index.html#features">Features</a>
             <a href="index.html#games">Games</a>
-            <a href="releases.html">Duels</a>
+            <a href="releases.html">Releases</a>
             <a href="mission.html" style="color: var(--primary); font-weight: 800;">Mission</a>
             <a href="sandbox.html" style="color: var(--accent); font-weight: 800;">Sandbox</a>
             <a href="support.html">Support</a>
@@ -326,11 +326,11 @@
     </div>
 </nav>
 
-<!-- Hero -->
+<main id="main-content">
 <header class="mission-hero reveal">
     <span class="mission-eyebrow">Our Mission</span>
     <h1>Teaching AI literacy<br><span class="gradient-text">to the next generation.</span></h1>
-    <p class="lead">Vizancia exists to help learners, families, and curious minds understand and access AI safely; through structured, thoughtfully designed learning that meets every person where they are.</p>
+    <p class="lead">Vizancia exists to help learners, families, and curious minds understand and access AI safely through structured, thoughtfully designed learning that meets every person where they are.</p>
 </header>
 
 <!-- Belief Statement -->
@@ -515,7 +515,7 @@
     </div>
 </section>
 
-<!-- Footer -->
+</main>
 <footer>
     <p>&copy; 2026 Vizancia Incorporated. All rights reserved.</p>
     <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 8px;">Apple, the Apple logo, iPhone, iPad, and App Store are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
@@ -538,27 +538,6 @@ window.addEventListener('scroll', () => {
     nav.classList.toggle('scrolled', window.scrollY > 50);
 });
 
-// ── Mobile menu ──
-const toggle = document.getElementById('menuToggle');
-const navLinks = document.getElementById('navLinks');
-toggle.addEventListener('click', () => {
-    const open = !toggle.classList.contains('active');
-    toggle.classList.toggle('active', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    document.body.classList.toggle('menu-open', open);
-    if (navigator.vibrate) navigator.vibrate(10);
-});
-navLinks.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
-        if (navigator.vibrate) navigator.vibrate(10);
-        toggle.classList.remove('active');
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-label', 'Open menu');
-        document.body.classList.remove('menu-open');
-    });
-});
-
 // ── Scroll Reveal ──
 const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(e => {
@@ -571,5 +550,6 @@ const revealObserver = new IntersectionObserver((entries) => {
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 </script>
 
+<script src="assets/learning-navigation.js"></script>
 </body>
 </html>

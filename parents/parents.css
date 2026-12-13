@@ -72,8 +72,8 @@ h2{font-size:clamp(2rem,3.6vw,3rem);line-height:1.12;letter-spacing:-.04em}
 .step-card,.resource-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s,border-color .2s}
 .step-card:hover,.resource-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c9d8ee}
 .step-number{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--lavender);color:var(--blue);font:800 .88rem 'Plus Jakarta Sans';margin-bottom:40px}
-.step-card:nth-child(2) .step-number{background:var(--mint);color:var(--teal)}
-.step-card:nth-child(3) .step-number{background:var(--gold);color:#a96600}
+.step-card:nth-child(2) .step-number{background:var(--mint);color:#066655}
+.step-card:nth-child(3) .step-number{background:var(--gold);color:#854c00}
 .step-card h3,.resource-card h3{font-size:1.12rem;line-height:1.35;margin-bottom:9px}
 .step-card p,.resource-card p{font-size:.96rem}
 

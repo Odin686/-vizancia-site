@@ -42,6 +42,12 @@ for (const file of htmlFiles) {
   if (!canonical && !isRedirect && !isErrorPage) errors.push(`${relative}: missing canonical URL`);
   if (!isRedirect && !isErrorPage && !/property=["']og:image["']/i.test(source)) warnings.push(`${relative}: missing og:image`);
 
+  if (!isErrorPage && !isRedirect) {
+    if (!source.includes('href="#main-content"') || !/<main\b[^>]*id="main-content"/.test(source)) {
+      errors.push(`${relative}: missing skip link or main landmark`);
+    }
+  }
+
   for (const jsonMatch of source.matchAll(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/gi)) {
     try { JSON.parse(jsonMatch[1]); }
     catch (error) { errors.push(`${relative}: invalid JSON-LD (${error.message})`); }

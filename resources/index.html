@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="../assets/privacy-consent.js?v=7"></script>
+  <script src="../assets/privacy-consent.js?v=8"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI Learning Hub for Families and Educators | Vizancia</title>
@@ -15,12 +15,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://vizancia.com/resources/">
   <link rel="icon" href="/assets/app-icon.png" type="image/png">
-  <link rel="stylesheet" href="../styles.css?v=7">
-  <link rel="stylesheet" href="../assets/privacy-consent.css?v=5">
-  <link rel="stylesheet" href="resources.css?v=2">
+  <link rel="stylesheet" href="../styles.css?v=20261213">
+  <link rel="stylesheet" href="../assets/privacy-consent.css?v=6">
+  <link rel="stylesheet" href="resources.css?v=20261213">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Vizancia AI Learning Hub","url":"https://vizancia.com/resources/","description":"Research-backed AI literacy guides and activities for families and educators.","publisher":{"@type":"Organization","name":"Vizancia Incorporated","url":"https://vizancia.com/"}}</script>
 </head>
-<body class="resource-page">
+<body class="resource-page"><a class="learning-skip" href="#main-content">Skip to content</a>
   <nav id="navbar"><div class="nav-inner">
     <a href="../index.html" class="logo" style="text-decoration:none;">Vizancia</a>
     <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -29,7 +29,7 @@
     </div>
   </div></nav>
 
-  <div class="container"><p><a href="../teachers/">For teachers: Can we trust this? Free classroom packet and projection slides</a></p></div><main class="resource-main">
+  <div class="container"><p><a href="../teachers/">For teachers: Can we trust this? Free classroom packet and projection slides</a></p></div><main class="resource-main" id="main-content">
     <header class="resource-hero">
       <div class="resource-kicker">The Vizancia AI Learning Hub</div>
       <h1>Build better judgment around AI.</h1>
@@ -84,10 +84,6 @@
   <footer class="site-footer"><p>&copy; 2026 Vizancia Incorporated. All rights reserved.</p><div class="footer-links"><a href="../index.html">Home</a><a href="../parents/">For parents</a><a href="../teachers/">For teachers</a><a href="../programs.html">Programs</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../sandbox-safety.html">Sandbox safety</a><a href="../accessibility.html">Accessibility</a><a href="../support.html">Support</a><a href="mailto:info@vizancia.ca">Contact</a></div></footer>
 
   <script src="resources.js"></script>
-  <script>
-    const toggle=document.getElementById('menuToggle'),navLinks=document.getElementById('navLinks');
-    toggle.addEventListener('click',()=>{const open=!toggle.classList.contains('active');toggle.classList.toggle('active',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close menu':'Open menu');document.body.classList.toggle('menu-open',open)});
-    navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{toggle.classList.remove('active');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open menu');document.body.classList.remove('menu-open')}));
-  </script>
+  <script src="../assets/learning-navigation.js"></script>
 </body>
 </html>

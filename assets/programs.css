@@ -109,7 +109,7 @@
 .pack-price { display: flex; min-height: 280px; flex-direction: column; align-items: stretch; justify-content: center; padding: 26px; border-radius: 21px; background: #fff; text-align: center; }
 .pack-price > span { color: var(--pro-blue); font: 800 .68rem "Plus Jakarta Sans", sans-serif; letter-spacing: .1em; text-transform: uppercase; }
 .pack-price > strong { display: block; margin: 13px 0 20px; color: var(--pro-ink); font: 800 3.2rem "Plus Jakarta Sans", sans-serif; letter-spacing: -.06em; }
-.pack-price .text-link { margin-top: 15px; font-size: .78rem; }
+.pack-price .text-link { color: #1745bc; margin-top: 15px; font-size: .78rem; }
 
 .fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
 .fit-copy h2 { margin: 0; font-size: clamp(2rem, 3.8vw, 3.15rem); line-height: 1.1; letter-spacing: -.05em; }

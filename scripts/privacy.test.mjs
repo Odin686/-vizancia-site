@@ -1,4 +1,4 @@
-// Privacy and measurement guarantees for assets/privacy-consent.js (v7, Consent Mode v2, opt-in).
+// Privacy and measurement guarantees for assets/privacy-consent.js (v8, Consent Mode v2, opt-in).
 // node:test + node:vm only. A small fake DOM drives the script exactly as a browser would.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -31,6 +31,7 @@ class FakeNode {
     if (name === 'href') return this.href ?? this.attributes.href ?? null;
     return Object.hasOwn(this.attributes, name) ? this.attributes[name] : null;
   }
+  scrollIntoView() {}
   appendChild(node) {
     if (node.parentNode) node.parentNode.removeChild(node);
     node.parentNode = this;
@@ -85,16 +86,16 @@ function click(doc, target) {
   return event;
 }
 
-function boot({ gpc = false, saved = null, savedAt = Date.now(), blocked = false, readyState = 'complete', cookie = '', hostname = 'www.vizancia.com', document: existing } = {}) {
+function boot({ gpc = false, saved = null, savedAt = Date.now(), blocked = false, readyState = 'complete', cookie = '', hostname = 'www.vizancia.com', pathname = '/', adultChoice = true, document: existing } = {}) {
   const storage = new Map([['vizancia_google_ads_consent', JSON.stringify({ choice: 'accepted', savedAt: 1 })]]);
-  if (saved !== null) storage.set('vizancia_consent_v2', JSON.stringify({ accepted: saved, savedAt }));
+  if (saved !== null) storage.set('vizancia_consent_v2', JSON.stringify({ accepted: saved, savedAt, adultChoice }));
   const guard = () => { if (blocked) throw new Error('storage blocked'); };
   const localStorage = {
     getItem(key) { guard(); return storage.has(key) ? storage.get(key) : null; },
     setItem(key, value) { guard(); storage.set(key, String(value)); },
     removeItem(key) { guard(); storage.delete(key); },
   };
-  const window = { localStorage, reloads: 0, listeners: {}, location: { hostname, reload() { window.reloads++; } } };
+  const window = { localStorage, reloads: 0, listeners: {}, location: { hostname, pathname, origin: 'https://' + hostname, reload() { window.reloads++; } } };
   let now = Date.now();
   let timerId = 0;
   const timers = new Map();
@@ -171,10 +172,12 @@ test('consent default is denied first; no stored choice shows the notice and loa
   assert.equal(notice.getAttribute('role'), 'region');
   assert.equal(notice.getAttribute('aria-label'), 'Website measurement choice');
   assert.notEqual(notice.getAttribute('role'), 'dialog');
-  assert.ok(textOf(notice).includes('Google measurement stays off unless you accept. We save either choice in this browser for 180 days. No personalised advertising. How this works.'));
+  assert.match(textOf(notice), /Google Analytics and Google Ads cookies/);
+  assert.match(textOf(notice), /Under 18 or sharing a browser/);
+  assert.match(textOf(notice), /180 days/);
   const how = find(notice, (n) => n.tagName === 'A')[0];
   assert.equal(how.href, '/privacy.html#website-measurement');
-  assert.equal(page.button('privacy-notice-accept').textContent, 'Accept measurement');
+  assert.equal(page.button('privacy-notice-accept').textContent, 'I’m 18+ and accept');
   assert.equal(page.button('privacy-notice-decline').textContent, 'Essential only');
   assert.equal(page.button('privacy-notice-accept').getAttribute('type'), 'button');
   assert.equal(page.button('privacy-notice-decline').getAttribute('type'), 'button');
@@ -289,18 +292,62 @@ for (const saved of [null, true, false]) {
   });
 }
 
-test('blocked localStorage does not throw, shows the notice, and Accept still loads the tag', () => {
+test('blocked storage keeps measurement off and explains why', () => {
   const page = boot({ blocked: true });
-  assert.ok(page.notice());
-  assert.ok(page.link());
-  assertNothingLoaded(page, 'blocked storage');
   click(page.document, page.button('privacy-notice-accept'));
-  assert.equal(page.scripts().length, 1);
-  assert.equal(page.scripts()[0].src, GTAG_SRC);
+  assertNothingLoaded(page, 'blocked storage');
+  assert.match(textOf(page.notice()), /Measurement stays off/);
+  click(page.document, page.button('privacy-notice-decline'));
   assert.equal(page.notice(), undefined);
-  const apple = page.addLink(APPLE, { placement: 'p' });
-  click(page.document, apple);
-  assert.equal(page.events().length, 1);
+});
+
+test('only a new adult declaration may start measurement, older refusals still apply', () => {
+  const page = boot({ saved: true, adultChoice: false });
+  assertNothingLoaded(page, 'earlier notice');
+  assert.ok(page.notice());
+  click(page.document, page.button('privacy-notice-accept'));
+  assert.equal(page.stored().adultChoice, true);
+  assert.equal(page.scripts().length, 1);
+  const refused = boot({ saved: false, adultChoice: false });
+  assert.equal(refused.notice(), undefined);
+  assertNothingLoaded(refused, 'prior refusal');
+});
+
+test('form, school, learning and unknown routes never load Google even after opt-in', () => {
+  for (const pathname of ['/programs.html', '/support.html', '/resources/worksheet-ai-literacy.html',
+    '/resources/family-ai-agreement.html', '/teachers/', '/teachers/activity/', '/campus.html',
+    '/learn.html', '/sandbox.html', '/privacy.html', '/new-page.html']) {
+    for (const saved of [null, true]) {
+      const page = boot({ pathname, saved });
+      assert.equal(page.notice(), undefined, pathname);
+      assert.equal(click(page.document, page.link()).defaultPrevented, false);
+      click(page.document, page.addLink(APPLE));
+      page.advance(11000);
+      assertNothingLoaded(page, pathname);
+      assert.equal(page.events().length, 0);
+    }
+  }
+});
+
+test('a new GPC signal blocks acceptance and store clicks immediately', () => {
+  const fresh = boot();
+  fresh.navigator.globalPrivacyControl = true;
+  click(fresh.document, fresh.button('privacy-notice-accept'));
+  assertNothingLoaded(fresh, 'late GPC');
+  assert.equal(fresh.stored(), null);
+  const page = boot({ saved: true });
+  page.navigator.globalPrivacyControl = true;
+  click(page.document, page.addLink(PLAY));
+  assert.equal(page.events().length, 0);
+  assert.equal(page.window.reloads, 1);
+});
+
+test('an open tab unloads the tag when the saved choice expires', () => {
+  const page = boot({ saved: true, savedAt: Date.now() - 180 * 86400000 + 5000 });
+  assert.equal(page.scripts().length, 1);
+  page.advance(11000);
+  assert.equal(page.events().length, 0);
+  assert.equal(page.window.reloads, 1);
 });
 
 test('the privacy link reopens the notice and nothing is duplicated', () => {
@@ -498,7 +545,7 @@ test('public source has no third-party script tags and no tag code outside the c
   }
 });
 
-test('every public page loads privacy-consent v7 synchronously', async () => {
+test('every public page loads privacy-consent v8 synchronously', async () => {
   const exempt = ['404.html', 'legal.html', path.join('teachers', 'activity', 'index.html')];
   let checked = 0;
   for (const file of await walk('.')) {
@@ -506,8 +553,8 @@ test('every public page loads privacy-consent v7 synchronously', async () => {
     const relative = path.relative('.', file);
     if (exempt.includes(relative)) continue;
     const text = await readFile(file, 'utf8');
-    assert.match(text, /<script\s+src=["'][^"']*privacy-consent\.js\?v=7["']\s*><\/script>/, `${relative}: consent script v7 without defer/async`);
-    assert.match(text, /privacy-consent\.css\?v=5["']/, `${relative}: consent stylesheet v5`);
+    assert.match(text, /<script\s+src=["'][^"']*privacy-consent\.js\?v=8["']\s*><\/script>/, `${relative}: consent script v8 without defer/async`);
+    assert.match(text, /privacy-consent\.css\?v=6["']/, `${relative}: consent stylesheet v6`);
     assert.doesNotMatch(text, /<script[^>]*privacy-consent\.js[^>]*\b(?:defer|async)\b/, `${relative}: consent script must not be deferred or async`);
     assert.equal((text.match(/<script[^>]*privacy-consent\.js/g) || []).length, 1, `${relative}: consent script tag appears once`);
     checked += 1;
@@ -519,4 +566,27 @@ test('projection view contains no input form, storage API or live request', asyn
   const text = await readFile('teachers/activity/index.html', 'utf8');
   assert.doesNotMatch(text, /<(?:input|textarea|form)\b|localStorage|sessionStorage|fetch\s*\(|XMLHttpRequest/);
   assert.ok(text.includes('fictional') || text.includes('Fictional'));
+});
+
+test('no page containing an input or an enquiry form is eligible for Google tags', async () => {
+  for (const file of await walk('.')) {
+    if (!file.endsWith('.html')) continue;
+    const html = await readFile(file, 'utf8');
+    if (!/<(?:form|textarea|input)\b/i.test(html)) continue;
+    const pathName = '/' + path.relative('.', file).split(path.sep).join('/');
+    for (const pathname of new Set([pathName, pathName.replace(/index\.html$/, '')])) {
+      assertNothingLoaded(boot({ pathname, saved: true }), pathname);
+    }
+  }
+});
+
+test('worksheets have a local clear control and do not transmit or store answers', async () => {
+  const script = await readFile('resources/worksheet.js', 'utf8');
+  assert.doesNotMatch(script, /localStorage|sessionStorage|fetch\s*\(|XMLHttpRequest|sendBeacon|innerHTML/);
+  for (const name of ['family-ai-agreement', 'worksheet-ai-literacy']) {
+    const html = await readFile('resources/' + name + '.html', 'utf8');
+    assert.doesNotMatch(html, /<form\b/);
+    assert.match(html, /<button type="button" data-clear/);
+    assert.match(html, /src="worksheet.js"/);
+  }
 });

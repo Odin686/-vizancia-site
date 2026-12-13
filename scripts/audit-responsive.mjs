@@ -11,6 +11,7 @@ const baseUrl = process.env.VIZANCIA_PREVIEW_URL || 'http://127.0.0.1:4173';
 const ignored = new Set(['.git', 'node_modules', 'dist', 'docs', '.openai']);
 const pagePaths = [];
 const viewports = [
+  { name: 'narrow', width: 320, height: 568, mobile: true },
   { name: 'small-phone', width: 360, height: 800, mobile: true },
   { name: 'phone', width: 390, height: 844, mobile: true },
   { name: 'tablet', width: 768, height: 1024, mobile: true },
@@ -194,7 +195,7 @@ try {
         awaitPromise: true,
       });
       await client.send('Runtime.evaluate', {
-        expression: "document.querySelector('.privacy-consent__button--secondary')?.click()",
+        expression: "document.querySelector('.privacy-notice-decline')?.click()",
       });
 
       const audit = await client.send('Runtime.evaluate', {

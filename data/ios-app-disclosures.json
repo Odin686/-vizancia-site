@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "platform": "ios",
-  "reviewed": "2026-10-17",
-  "candidateVersion": "4.3",
-  "candidateBuild": 13,
-  "sourcePolicySha256": "7cd5a5bd74c9a0a893054e6633bb1480c63f7e7df7e4b904a2027da795ae190c",
+  "reviewed": "2026-12-07",
+  "candidateVersion": "5.0",
+  "candidateBuild": 15,
+  "sourcePolicySha256": "89ad568356131e4b75fde1237c7c7c6c92c3fd7a4bb2cee0c68a1730c6b97604",
   "policyUrl": "https://odin686.github.io/VizanciaiOS/privacy-policy.html",
   "sections": [
     {
@@ -13,12 +13,12 @@
       "body": "We use Google Analytics for Firebase to understand basic app usage and improve navigation and reliability. It is off by default for every learner. Settings requires a separate confirmation that you are 18 or older and use the device only for your own learning, not for children, students or other learners.",
       "bullets": [
         "Onboarding must be complete",
-        "The selected grade band must be high school or the corresponding adult level",
+        "The selected learning level must be Adult / Lifelong Learner",
         "There must be exactly one local learner profile",
         "Classroom Mode must be off",
         "An adult must explicitly confirm personal use and allow analytics"
       ],
-      "footer": "A grade-band choice does not establish age or grant consent. Younger bands, multiple profiles and Classroom Mode exclude collection. The app does not configure Firebase on a cold launch without eligible saved consent.",
+      "footer": "A learning-level choice does not establish age or grant consent. Every school grade level, multiple profiles and Classroom Mode exclude collection. The app does not configure Firebase on a cold launch without eligible saved consent.",
       "links": []
     },
     {
@@ -63,8 +63,9 @@
       "heading": "Your analytics choices and withdrawal",
       "body": "You may leave analytics off or withdraw consent in Settings. Withdrawing stops collection and resets local analytics data and identifiers. The app records a local withdrawal marker before attempting to save the profile preference, so a failed preference save does not restore collection on this device.",
       "bullets": [
-        "Switching profiles, adding a second learner, choosing a younger band or entering Classroom Mode stops collection and resets local analytics data",
-        "Those exclusions suspend a saved choice; the same learner's choice may resume when the app becomes eligible again",
+        "Switching profiles, adding a second learner or entering Classroom Mode stops collection and resets local analytics data",
+        "Those three exclusions suspend a saved choice; the same learner's choice may resume when the app becomes eligible again",
+        "Choosing any school grade level withdraws consent; returning to the Adult level needs a new confirmation in Settings",
         "Settings offers withdrawal of a saved choice when it is suspended; leave a temporary class session to manage personal settings if needed",
         "Reset All Progress keeps preferences, including the analytics choice, and does not withdraw consent",
         "Only a newly confirmed and successfully saved opt-in clears a withdrawal marker"
@@ -119,7 +120,7 @@
     {
       "sourceSection": 12,
       "heading": "Reports and information you choose to share",
-      "body": "An adult may review a report and use Apple's share sheet to select a destination. Learning Reports and Class Period summaries can include a nickname, grade or module and practice results. Beta feedback reports contain structured lesson results and ratings; those details may identify a learner in context.",
+      "body": "An adult may review a report and use Apple's share sheet to select a destination. Learning Reports and Class Period summaries can include a nickname, grade or module and practice results; those details may identify a learner in context.",
       "bullets": [],
       "footer": "AI Passport text and other written responses are excluded from those reports and analytics. Review the full report before sharing and follow school rules. We receive a report only if you choose to send it to us. Copies you share, screenshots and text you copy are controlled by you and the recipients.",
       "links": []
@@ -127,7 +128,7 @@
     {
       "sourceSection": 13,
       "heading": "Backups, recovery copies and device removal",
-      "body": "Apple or computer backups may contain local app data depending on device settings. If a database cannot open, the app may preserve a recovery copy on the device before starting a fresh store. Removing the app does not erase external backups, recovery copies outside its container or files already shared.",
+      "body": "Apple or computer backups may contain local app data depending on device settings. If a database cannot open, the app may preserve a recovery copy on the device before starting a fresh store. The app excludes that copy from device backups and removes it automatically after 90 days. Removing the app does not erase external backups, recovery copies outside its container or files already shared.",
       "bullets": [],
       "footer": "Vizancia does not operate a cloud learning-sync service and cannot remotely retrieve or erase learning records held only on your device. Device owners and school administrators manage backups and shared copies through their own systems.",
       "links": []

@@ -243,8 +243,8 @@ body.pro-page::before {
 .experience-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .experience-card { min-height: 250px; padding: 27px; border: 1px solid var(--pro-line); border-radius: var(--pro-radius); background: #fff; box-shadow: var(--pro-shadow-sm); }
 .card-index { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 42px; border-radius: 12px; background: var(--pro-lavender); color: var(--pro-blue); font: 800 0.8rem "Plus Jakarta Sans", sans-serif; }
-.experience-card:nth-child(2) .card-index { background: var(--pro-mint); color: var(--pro-teal); }
-.experience-card:nth-child(3) .card-index { background: #fff7df; color: #a96600; }
+.experience-card:nth-child(2) .card-index { background: var(--pro-mint); color: #066655; }
+.experience-card:nth-child(3) .card-index { background: #fff7df; color: #854c00; }
 .experience-card h3 { margin: 0 0 9px; font-size: 1.15rem; line-height: 1.35; }
 .experience-card p { margin: 0; font-size: 0.95rem; }
 .safeguard-panel { position: relative; overflow: hidden; padding: 48px; border-radius: 30px; background: var(--pro-navy); color: #c6d3e6; box-shadow: 0 26px 64px rgba(16, 33, 63, 0.2); }

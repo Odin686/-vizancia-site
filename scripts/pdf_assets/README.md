@@ -1,12 +1,11 @@
 # Vizancia classroom print template
 
 The Inter Regular and Bold fonts are bundled under the SIL Open Font License;
-see inter/LICENSE.txt. Layout primitives live in build-evidence-to-action.py.
-Use the existing navy, purple and teal palette, Letter pages, 46-point side
-margins, measured paragraphs, stable page codes, and restrained rules/callouts.
-Body text is 10.5-11pt; most tables use 9.5-10pt. Do not shrink text to hide
-layout overflow. A source text change must be followed by a complete rebuild
-and visual inspection of every rendered page.
+see inter/LICENSE.txt. The current generator is build-classroom-studio.py.
+Use Letter pages, 46-point side margins and the stable T00–T14 / S00–S14 codes.
+The green guide and violet student sheets keep text labels for grayscale printing.
+The teacher cover chart uses the two totals from S03. Check the cover, worksheet,
+slides and website against the source data after a change. Proof every page.
 
 The PDFs have embedded fonts, searchable text, language metadata, bookmarks and
 source links. They are not tagged PDF/UA documents; agree an accessible reading

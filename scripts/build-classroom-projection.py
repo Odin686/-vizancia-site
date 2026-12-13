@@ -11,11 +11,23 @@ def fields(p):
  return '\n\n'.join(b['label']+'\n'+b['prompt'] for b in p['blocks'] if b['type']=='field')
 def source(n,code):
  for b in by[code]['blocks']:
-  if b['type']=='source':add(n,'Original record',b['label'],b['source']+'\n\n'+b['text'])
+  if b['type'] == 'source':
+   kind = 'Prepared AI example' if 'Authored simulation' in b['source'] else 'Source record'
+   add(n, code+' / '+kind, b['label'], b['source']+'\n\n'+b['text'])
 def notes(n):
  return next(b['text'] for b in by['T'+str(n+4).zfill(2)]['blocks'] if b['type']=='note')
 for n in range(1,5):
- add(n,'Begin',['Frame the problem before asking for help','Report and question the AI contribution','Use new findings to improve the decision','Apply the routine to a new problem'][n-1],['S01-S04: keep a first view, inspect the records, write a bounded brief.','S05-S07 plus S03: inspect fixed replies, report a contribution and check a claim.','S08-S11: consider people, rebrief, inspect the prepared revision and defend your recommendation.','S12-S14: preserve an individual first response before feedback or supported revision.'][n-1]+'\n\nThink -> Brief -> Report -> Check -> Iterate -> Own')
+ add(n, 'Begin', [
+  'Should AI water our school garden?',
+  'Which claims can we check?',
+  'What would change your advice?',
+  'Should the library use a reading display?'
+ ][n-1], [
+  'Choose a first option on S02 before you see the garden records. What matters most to you?',
+  'Keep your first request nearby. Find one useful idea in the replies and one claim you need to check.',
+  'Listen to the people involved. Change your request before you read the revised reply.',
+  'Read the new records and work independently on S13. Keep your first response before discussing it.'
+ ][n-1])
  if n==1:
   add(n,'The assignment',by['S01']['title'].replace('\n',' '),by['S01']['blocks'][0]['text'])
   add(n,'Human first',by['S02']['title'].replace('\n',' '),fields(by['S02']))

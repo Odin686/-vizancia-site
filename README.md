@@ -80,13 +80,13 @@ store listings. Keep the privacy policy at https://vizancia.com/privacy.html.
 
 Serve `dist/` locally and run `npm run audit:responsive` on a Mac with Chrome.
 Set `VIZANCIA_PREVIEW_URL` when the local server uses a port other than 4173.
-The check covers 320, 390, 768 and 1440 CSS pixels. Also test keyboard
+The check covers 320, 360, 390, 768 and 1440 CSS pixels. Also test keyboard
 navigation, assistive technology and print output on the target devices.
 
 ## Evidence to Action classroom publication
 
-Classroom studio 2, October 25, 2026, publishes the human-first AI problem-solving
-exercise approved by the owner. The complete packet is 30 pages; the separate
+The December 13, 2026 garden revision builds on the October 25 classroom pilot.
+The complete packet is 30 pages. The separate
 teacher guide and student handouts are 15 pages each. The 27-slide offline
 projection follows the same four-session sequence and staged answer release.
 The original `can-we-trust-this-pilot.pdf` URL remains a byte-identical alias of
@@ -122,8 +122,14 @@ Run `npm run build` after copying the reviewed PDFs and rebuilding the slides.
 The old `build-evidence-to-action.py` remains an historical edition-1 builder;
 do not overwrite the current public packet with its outputs.
 
-The editable Figma file has the 29-page review composition. The public edition
-adds T14's learning rationale through the local print renderer. Figma's Starter
-connector quota prevented further edits; do not claim the public PDFs are native
-Figma exports or that the Figma file includes this addendum. The broader Think
-First labs and portfolio remain separate. Native app case content is unchanged.
+The linked Figma document is a historical review composition. The current
+PDFs come from the local renderer and JSON model. The website preview uses
+the actual cover. Regenerate it with the command below after changing the cover.
+
+```sh
+pdftoppm -scale-to 1120 -f 1 -l 1 -singlefile -png output/pdf/evidence-to-action-complete.pdf assets/fieldwork/cover
+```
+
+The homepage pairs Campus and Learn screenshots from the 5.0 iPad and iPhone simulators.
+The teacher page uses the packet cover and the two totals from record S03.
+Its styles and navigation live in `assets/fieldwork/`.

@@ -139,6 +139,18 @@ function auditPage() {
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     if (visible(nav) || menu.getAttribute('aria-expanded') !== 'false') navigationIssues.push('Escape did not close navigation');
   }
+  if (document.body.classList.contains('teachers')) {
+    const book = document.querySelector('.preview .book');
+    const [previous, next] = document.querySelectorAll('.preview button');
+    if (!book || !previous || !next || !visible(previous) || !visible(next)) {
+      navigationIssues.push('missing packet preview or controls');
+    } else {
+      for (const [button, page] of [[next, 6], [next, 19], [next, 27], [next, 1], [previous, 27], [next, 1]]) {
+        button.click();
+        if (book.hash !== '#page=' + page) navigationIssues.push('packet preview did not link to page ' + page);
+      }
+    }
+  }
   return {
     title: document.title,
     hasViewportMeta: Boolean(document.querySelector('meta[name="viewport"]')),

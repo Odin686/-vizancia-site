@@ -1,10 +1,11 @@
 // Navigation stays visible when scripts are disabled.
 const menu = document.getElementById('proMenu');
 const nav = document.getElementById('proNav');
-menu.hidden = false;
+document.documentElement.classList.add('js');
 function showMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
-  menu.textContent = open ? 'Close' : 'Menu';
+  menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  nav.classList.toggle('open', open);
 }
 menu.addEventListener('click', () => showMenu(menu.getAttribute('aria-expanded') !== 'true'));
 nav.addEventListener('click', () => showMenu(false));

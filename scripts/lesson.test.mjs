@@ -85,6 +85,21 @@ test('The four printed previews open the expected packet pages', async () => {
   }
 });
 
+test('Teacher landing page shares the homepage styles and navigation', async () => {
+  const home = await readFile('index.html', 'utf8');
+  const teachers = await readFile('teachers/index.html', 'utf8');
+  for (const css of ['assets/pro-pages.css', 'assets/home.css']) {
+    assert.ok(teachers.includes('href="/' + css + '?'), css);
+  }
+  const links = (html, base) => {
+    const nav = html.match(/<nav [^>]*id="proNav"[^>]*>([\s\S]*?)<\/nav>/)[1];
+    return [...nav.matchAll(/href="([^"]+)"[^>]*>([^<]+)<\/a>/g)]
+      .map(([, href, text]) => [new URL(href, base).href, text]);
+  };
+  assert.deepEqual(links(teachers, 'https://vizancia.com/teachers/'), links(home, 'https://vizancia.com/'));
+  assert.match(teachers, /href="\/teachers\/" aria-current="page"/);
+});
+
 test('Classroom materials keep Vizancia branding and print identifiers without relying on colour', async () => {
   const teachers = await readFile('teachers/index.html', 'utf8');
   const mark = (await readFile('assets/vizancia-mark.svg')).toString('base64');

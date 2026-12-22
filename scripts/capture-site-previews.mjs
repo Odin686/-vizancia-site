@@ -24,6 +24,8 @@ const previews = [
     { ...viewport, name: `${page.name}-${viewport.name}-consent`, path: page.path },
     { ...viewport, name: `${page.name}-${viewport.name}`, path: page.path, rejectConsent: true },
   ])),
+  ...coreViewports.map(viewport => ({ ...viewport, name: `teachers-${viewport.name}`, path: '/teachers/' })),
+  { name: 'teachers-mobile-menu', path: '/teachers/', width: 390, height: 844, mobile: true, click: '#proMenu' },
   { name: 'home-mobile-menu', path: '/', width: 390, height: 844, mobile: true, click: '#proMenu' },
   { name: 'parents-mobile-menu', path: '/parents/', width: 390, height: 844, mobile: true, click: '#parentMenu' },
   { name: 'resources-mobile', path: '/resources/', width: 390, height: 844, mobile: true },

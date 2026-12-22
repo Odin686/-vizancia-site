@@ -141,4 +141,6 @@ done
 
 The homepage pairs Campus and Learn screenshots from the 5.0 iPad and iPhone simulators.
 The teacher page uses the packet cover and the two totals from record S03.
-Its styles and navigation live in `assets/fieldwork/`.
+It shares `assets/pro-pages.css` and `assets/home.css` with the homepage.
+Keep classroom-specific layout and preview controls in `assets/fieldwork/`.
+The offline projection and printed documents retain their publication design.

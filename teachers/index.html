@@ -15,48 +15,54 @@
   <meta property="og:site_name" content="Vizancia">
   <meta property="og:image" content="https://vizancia.com/assets/fieldwork/cover.png?v=3">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#10213f">
   <link rel="icon" href="/assets/app-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/app-icon.png">
+  <link rel="stylesheet" href="/assets/pro-pages.css?v=5">
+  <link rel="stylesheet" href="/assets/home.css?v=12">
   <link rel="stylesheet" href="/assets/privacy-consent.css?v=6">
-  <link rel="stylesheet" href="/assets/fieldwork/pages.css?v=3">
-  <script src="/assets/fieldwork/pages.js?v=3" defer></script>
-
+  <link rel="stylesheet" href="/assets/fieldwork/pages.css?v=4">
+  <script src="/assets/fieldwork/pages.js?v=4" defer></script>
 </head>
-<body class="teachers">
-  <a class="skip" href="#main-content">Skip to content</a>
-  <header>
-    <div class="frame mast">
-      <a class="brand" href="/" aria-label="Vizancia home"><img src="/assets/vizancia-mark.svg" width="38" height="38" alt="">Vizancia</a>
-      <button id="proMenu" aria-controls="proNav" aria-expanded="false" type="button" hidden>Menu</button>
-      <nav id="proNav" aria-label="Main">
+<body class="pro-page teachers">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="pro-header">
+    <div class="pro-container pro-header-row">
+      <a class="pro-brand" href="/" aria-label="Vizancia home">Vizancia</a>
+      <button class="pro-menu" id="proMenu" type="button" aria-label="Open menu" aria-controls="proNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="pro-nav" id="proNav" aria-label="Primary navigation">
         <a href="/#product">The app</a>
+        <a href="/learn.html">Learn AI Through Play</a>
+        <a href="/parents/">For parents</a>
         <a href="/teachers/" aria-current="page">For teachers</a>
-        <a href="/parents/">For families</a>
+        <a class="pro-nav-programs" href="/programs.html">Programs &amp; Services</a>
         <a href="/resources/">Learning Hub</a>
+        <a class="pro-nav-cta" href="/#download">Get the app</a>
       </nav>
-      <a class="button outline" href="/#download">Get the app</a>
     </div>
   </header>
   <main id="main-content">
-    <section class="hero" aria-labelledby="packet-title">
-      <div class="frame spread">
+    <section class="home-hero" aria-labelledby="packet-title">
+      <div class="pro-container home-hero-grid">
         <div class="introduction">
-          <p class="label">For teachers <span aria-hidden="true">/</span> Grades 6–8</p>
-          <h1 id="packet-title">Evidence <em>to Action</em></h1>
+          <p class="pro-kicker">For teachers <span aria-hidden="true">·</span> Grades 6–8</p>
+          <h1 class="home-title" id="packet-title">Evidence <span class="home-title-line home-title-accent">to Action</span></h1>
           <p class="question">Should the school let AI water its garden?</p>
-          <p class="intro">A supplier says its system will cut water use in half. Students check a prepared AI reply against the groundskeeper’s log, then write to the garden club with their advice.</p>
+          <p class="home-lede">A supplier says its system will cut water use in half. Students check a prepared AI reply against the groundskeeper’s log, then write to the garden club with their advice.</p>
           <ul class="facts">
             <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2"/></svg> Four 45-minute lessons</li>
             <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H3V9a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v8h-3M6 14h12v7H6zM17 11h1"/></svg> Free to print</li>
           </ul>
-          <div class="actions">
-            <a class="button" href="activity/evidence-to-action-complete.pdf" download><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Download packet</a>
-            <a class="button outline" href="activity/">Open slides <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          <div class="pro-button-row">
+            <a class="pro-button" href="activity/evidence-to-action-complete.pdf" download><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Download packet</a>
+            <a class="pro-button secondary" href="activity/">Open slides <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
           </div>
           <p class="fine">30-page PDF <span aria-hidden="true">·</span> <a href="#materials">Choose individual files</a></p>
         </div>
-        <figure class="preview" aria-label="Inside the classroom packet">
-          <a class="book" href="activity/evidence-to-action-complete.pdf#page=1">
+        <figure class="hero-product preview" aria-label="Inside the classroom packet">
+          <a class="hero-product-stage book" href="activity/evidence-to-action-complete.pdf#page=1">
             <img src="/assets/fieldwork/cover.png?v=3" width="866" height="1120" alt="Preview the classroom packet cover with an 1885 study of the garden pea (PDF)" fetchpriority="high">
           </a>
           <figcaption>
@@ -68,27 +74,29 @@
       </div>
     </section>
 
-    <section class="frame pair library" id="materials">
-      <div>
-        <p class="label">Print &amp; teach</p>
-        <h2>Classroom materials</h2>
-        <p>All you need is paper and a pencil. The replies are written examples, so students can work without accounts, devices or a live AI service.</p>
-        <p>For a shorter activity, print <a href="#garden">the garden pamphlet</a>. For all four lessons, print the student sheets one-sided and hand them out in order.</p>
-        <a class="link" href="/terms.html#licence">Classroom copying permission <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-      </div>
-      <div class="files">
-        <a data-for="student" href="activity/school-garden-pamphlet.pdf" download>Garden pamphlet <small>Student · 1 folded sheet</small><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
-        <a href="activity/evidence-to-action-complete.pdf" download>Complete packet <small>PDF · 30 pages</small><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
-        <a data-for="teacher" href="activity/evidence-to-action-teacher-guide.pdf" download>Teacher guide <small>T00–T14 · 15 pages</small><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
-        <a data-for="student" href="activity/evidence-to-action-student-handouts.pdf" download>Student handouts <small>S00–S14 · 15 pages</small><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
-        <a href="activity/">Classroom slides <small>27 slides</small><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <section class="library" id="materials">
+      <div class="pro-container pair">
+        <div>
+          <p class="pro-kicker">Print &amp; teach</p>
+          <h2>Classroom materials</h2>
+          <p>All you need is paper and a pencil. The replies are written examples, so students can work without accounts, devices or a live AI service.</p>
+          <p>For a shorter activity, print <a href="#garden">the garden pamphlet</a>. For all four lessons, print the student sheets one-sided and hand them out in order.</p>
+          <a class="link" href="/terms.html#licence">Classroom copying permission <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        </div>
+        <div class="files">
+          <a data-for="student" href="activity/school-garden-pamphlet.pdf" download>Garden pamphlet <small>Student · 1 folded sheet</small><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+          <a href="activity/evidence-to-action-complete.pdf" download>Complete packet <small>PDF · 30 pages</small><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+          <a data-for="teacher" href="activity/evidence-to-action-teacher-guide.pdf" download>Teacher guide <small>T00–T14 · 15 pages</small><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+          <a data-for="student" href="activity/evidence-to-action-student-handouts.pdf" download>Student handouts <small>S00–S14 · 15 pages</small><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+          <a href="activity/">Classroom slides <small>27 slides</small><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        </div>
       </div>
     </section>
 
     <section class="investigation" id="garden">
-      <div class="frame pair">
+      <div class="pro-container pair">
         <div>
-          <p class="label">One-sheet activity</p>
+          <p class="pro-kicker">One-sheet activity</p>
           <h2>The school garden</h2>
           <p>Invite students to shade one square for each litre of water used. Then ask them to circle the words in this reply that the two-day test cannot prove.</p>
           <blockquote>“The AI system guarantees a 50% saving in every garden.”</blockquote>
@@ -97,7 +105,7 @@
           <p class="fine">Print both sides of one landscape Letter sheet. Flip on the short edge, then fold down the centre with the cover facing out.</p>
         </div>
         <div class="record">
-          <p class="label">Groundskeeper’s log <span>S03</span></p>
+          <p class="pro-kicker">Groundskeeper’s log <span>S03</span></p>
           <h3>Water used in two days</h3>
           <p>Two similar beds in the school garden</p>
           <div class="bars">
@@ -111,14 +119,14 @@
     </section>
 
     <section class="plan">
-      <div class="frame pair" id="lessons">
+      <div class="pro-container pair" id="lessons">
         <div>
-          <p class="label">Lesson sequence</p>
+          <p class="pro-kicker">Lesson sequence</p>
           <h2>Planning the four lessons</h2>
           <p>Allow eight extra minutes for the lunch queue exercise on S00. Collect each student’s answer before discussing the garden.</p>
           <a class="link" href="activity/evidence-to-action-teacher-guide.pdf">View the teacher guide <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
         </div>
-        <div class="stops">
+        <div class="support-faq stops">
           <details open><summary><span>01</span> Choose a first course of action</summary><p>Hand out S01 and S02. Ask whether students would buy the watering system, test it, try a timer or wait. Then share the records on S03 and write a request for help on S04.</p><a href="activity/#1">Open lesson 1 slides <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></details>
           <details><summary><span>02</span> Check the advice</summary><p>Hand out the two replies on S05. Ask students to compare them with the log on S03 and use S06 and S07 to check one claim.</p><a href="activity/#8">Open lesson 2 slides <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></details>
           <details><summary><span>03</span> Make a recommendation</summary><p>Read the garden club’s concerns on S08. Students revise their request on S09 before seeing S10. Use S11 to defend a choice and explain what they changed.</p><a href="activity/#14">Open lesson 3 slides <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></details>
@@ -127,7 +135,7 @@
       </div>
     </section>
 
-    <section class="frame notes" aria-labelledby="review-title">
+    <section class="pro-container support-faq notes" aria-labelledby="review-title">
       <h2 id="review-title">Notes for educators</h2>
       <details id="school-review"><summary>Access, privacy and school review</summary>
         <p>Check timing, curriculum fit and accommodations locally. Offer enlarged print, read-aloud, drawing, scribing, oral answers or extra paper. Give feedback on reasons and evidence. Keep original attempts separate from revisions.</p>
@@ -141,16 +149,17 @@
       <p class="credit">Cover illustration &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Illustration_Pisum_sativum0_clean.jpg"><i>Pisum sativum</i>, O. W. Thomé, 1885</a></p>
     </section>
   </main>
-  <footer>
-    <div class="frame foot">
-      <div><a class="brand" href="/" aria-label="Vizancia home"><img src="/assets/vizancia-mark.svg" width="38" height="38" alt="">Vizancia</a><p>Practical AI literacy.</p></div>
-      <div><strong>Explore</strong><a href="/campus.html">AI Campus</a><a href="/learn.html">Learn &amp; Train</a><a href="/releases.html">App releases</a><a href="/sandbox.html">Sandbox beta</a></div>
-      <div><strong>Teach</strong><a href="/teachers/">For teachers</a><a href="/parents/">For families</a><a href="/homeschool/">Homeschool</a><a href="/resources/">Learning Hub</a></div>
-      <div><strong>Vizancia</strong><a href="/about.html">About</a><a href="/methodology.html">Methodology</a><a href="/programs.html">Programs &amp; services</a><a href="/changelog.html">Changelog</a></div>
-      <div><strong>Help</strong><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/accessibility.html">Accessibility</a><a href="/sandbox-safety.html">Sandbox safety</a></div>
+  <footer class="pro-footer">
+    <div class="pro-container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a class="pro-brand" href="/" aria-label="Vizancia home"><img src="/assets/vizancia-mark.svg" width="34" height="34" alt="">Vizancia</a><p>Practical AI literacy through short lessons, active games, and thoughtful practice.</p></div>
+        <div class="footer-column"><strong>The app</strong><a href="/#product">How it works</a><a href="/learn.html">Learn &amp; Train</a><a href="/campus.html">AI Campus</a><a href="/parents/">For parents</a><a href="/teachers/">For teachers</a><a href="/sandbox.html">Sandbox beta</a><a href="/releases.html">App releases</a></div>
+        <div class="footer-column"><strong>Learn</strong><a href="/resources/">Learning Hub</a><a href="/homeschool/">Homeschool</a><a href="/methodology.html">Methodology</a><a href="/about.html">About</a><a href="/changelog.html">Changelog</a></div>
+        <div class="footer-column"><strong>Programs &amp; help</strong><a href="/programs.html">Guided programs</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/sandbox-safety.html">Sandbox safety</a><a href="/accessibility.html">Accessibility</a></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 Vizancia Incorporated. All rights reserved.</p><span>Reviewed December 22, 2026</span></div>
     </div>
-    <div class="frame copyright">© 2026 Vizancia Incorporated · Reviewed December 13, 2026</div>
-    <div id="website-choices"><noscript>Optional measurement is off. <a href="/privacy.html#website-measurement">Website privacy</a></noscript></div>
   </footer>
+  <div id="website-choices"><noscript>Optional measurement is off. <a href="/privacy.html#website-measurement">Website privacy</a></noscript></div>
 </body>
 </html>

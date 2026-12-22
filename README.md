@@ -5,7 +5,7 @@ This is a dependency-free static website for Vizancia. It can be hosted from the
 ## Structure
 
 - `index.html`, `campus.html`, `learn.html`, `parents/`, `homeschool/`, and `programs.html` are the current marketing landing pages. `teachers/` supplies the free classroom pilot, and `releases.html` separates published 4.2 availability from the upcoming iOS and Android 4.3 (13) candidates. The Programs page presents guided workplace, family, homeschool, coaching, and web-only incubator offers through an email-based enquiry flow. The Campus and Learn & Train experiences use `assets/campus.css` and `assets/learn.css`; the parent experience keeps its layout and interactions in `parents/parents.css` and `parents/parents.js`.
-- `resources/` is the AI Learning Hub. Pages share `resources/resources.css` and `resources/resources.js`, and research articles link to their primary sources.
+- `resources/` is the AI Learning Hub. The original guides use `resources/resources.css`. The index and research articles use `resources/research.css` and `resources/resources.js`. Link to `/resources/#research` to open the research filter.
 - `about.html`, `methodology.html`, `editorial-policy.html`, `accessibility.html`, and `changelog.html` are technical trust pages.
 - `assets/privacy-consent.js` and `assets/privacy-consent.css` provide website privacy choices. The v8 script must run synchronously in the head. It starts with denied consent, honours Global Privacy Control and permits measurement on a short list of marketing pages after an adult opts in. See [measurement setup](docs/MEASUREMENT_SETUP.md) for the eligibility rules and checks. The offline classroom projection has no consent or measurement script.
 - `sitemap.xml`, `robots.txt`, and `404.html` are deployment metadata and error handling.
@@ -18,6 +18,15 @@ This is a dependency-free static website for Vizancia. It can be hosted from the
 4. Test keyboard navigation, reduced motion, narrow mobile widths, the Website privacy link, and both store links before publishing.
 5. Have the privacy policy, consent implementation, and terms reviewed by qualified counsel for the jurisdictions where you advertise.
 6. Before accepting payment for a guided program, confirm the written scope, taxes, participant or licence limits, payment method, cancellation terms, third-party costs, and delivery details described on the Programs page.
+
+## Rebuilding the 2027 outlook
+
+Run `python3 scripts/build-ai-outlook.py` with the development packages in
+`scripts/requirements-pdf.txt`. The script uses the site fonts and links to
+sources in the same order as the corresponding articles. Review each page in
+`output/pdf/ai-literacy-outlook-2027.pdf` and check the sources before copying
+the PDF to `resources/`. Keep the forecast criteria dated and preserve the
+original benchmarks when adding actual results.
 
 ## Visual direction
 

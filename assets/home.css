@@ -352,3 +352,72 @@ picture.media-frame > img { object-fit: cover; object-position: var(--media-posi
 @media (prefers-reduced-motion: reduce) {
   .quiz-option { transition: none; }
 }
+
+.home-page .pro-brand::before { background-image: url("apple-touch-icon.png"); }
+
+/* Offer a small first interaction alongside the existing download paths. */
+.hero-intro {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin: -12px 0 6px;
+}
+.hero-intro .pro-kicker { margin: 0; }
+.home-page :is(.question-jump, .quiz-next, .research-jump):not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--pro-blue-dark);
+  font: 800 .92rem/1.4 "Plus Jakarta Sans", sans-serif;
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+.hero-intro a.question-jump:not([hidden]) { font-size: .81rem; }
+.question-jump::before { content: ""; height: 16px; border-left: 1px solid #b5c8e5; margin-right: 4px; }
+.question-jump span {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #deebff;
+}
+.quiz-next { margin-top: 12px; }
+.research-jump { margin-top: 20px; }
+.home-page :is(.question-jump, .quiz-next, .research-jump):hover { text-decoration: underline; }
+.hero-product-heading > a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 24px;
+}
+.hero-product:focus-within { outline: 3px solid var(--pro-blue); outline-offset: 4px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-page .store-row a, .hero-product-stage picture, .hero-intro a span, .research-jump span {
+    transition: transform .24s ease, box-shadow .24s ease;
+  }
+  .home-page .store-row a:hover { transform: translateY(-3px); box-shadow: 0 9px 20px #12254824; }
+  .hero-product:hover .hero-product-campus { transform: translateY(-1%); }
+  .hero-product:hover .hero-product-learn { transform: translateY(-2%) rotate(0deg); }
+  .hero-intro a:hover span { transform: translateY(3px); }
+  .research-jump:hover span { transform: translateX(4px); }
+}
+@media (max-width: 420px) {
+  .hero-intro { gap: 0 11px; }
+  .hero-intro .pro-kicker { font-size: .65rem; letter-spacing: .08em; }
+  .hero-intro a.question-jump:not([hidden]) { font-size: .76rem; }
+}
+@media (max-width: 380px) {
+  .home-page .home-hero .store-row {
+    display: grid;
+    grid-template-columns: minmax(0, 144fr) minmax(0, 162fr);
+    gap: 10px;
+    width: min(316px, 100%);
+  }
+  .home-page .home-hero .store-row a { min-height: 44px; align-items: center; }
+  .home-page .home-hero .store-row img { width: 100%; height: auto; }
+}

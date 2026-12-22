@@ -361,7 +361,9 @@ test('only a new adult declaration may start measurement, older refusals still a
 
 test('form, school, learning and unknown routes never load Google even after opt-in', () => {
   for (const pathname of ['/programs.html', '/support.html', '/resources/worksheet-ai-literacy.html',
-    '/resources/family-ai-agreement.html', '/teachers/', '/teachers/activity/', '/campus.html',
+    '/resources/', '/resources/ai-adoption-canada.html', '/resources/ai-predictions-2027.html',
+    '/resources/claude-openai-judgment.html', '/resources/learn-ai-without-the-answer.html',
+    '/resources/typing-coding-ai-literacy.html', '/resources/family-ai-agreement.html', '/teachers/', '/teachers/activity/', '/campus.html',
     '/learn.html', '/sandbox.html', '/privacy.html', '/new-page.html']) {
     for (const saved of [null, true]) {
       const page = boot({ pathname, saved });

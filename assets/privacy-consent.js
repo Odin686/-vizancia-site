@@ -238,9 +238,19 @@
     return 'unknown';
   }
 
+  // Count only our listings. Landing-page parameters and the store's
+  // campaign attribution stay in the link, outside this custom event.
   function storeEventFor(href) {
-    if (/^https?:\/\/(?:[^\/?#]*\.)?apps\.apple\.com(?:[\/?#]|$)/i.test(href)) return 'app_store_click';
-    if (/^https?:\/\/(?:[^\/?#]*\.)?play\.google\.com(?:[\/?#]|$)/i.test(href)) return 'play_store_click';
+    var url;
+    try { url = new URL(href); } catch (error) { return null; }
+    if (url.origin === 'https://apps.apple.com' &&
+        /^\/(?:[a-z]{2}\/)?app\/(?:[^/]+\/)?id6759349861\/?$/i.test(url.pathname)) {
+      return { name: 'app_store_click', url: 'https://apps.apple.com/ca/app/vizancia/id6759349861' };
+    }
+    if (url.origin === 'https://play.google.com' && url.pathname === '/store/apps/details' &&
+        url.searchParams.get('id') === 'com.vizancia.app') {
+      return { name: 'play_store_click', url: 'https://play.google.com/store/apps/details?id=com.vizancia.app' };
+    }
     return null;
   }
 
@@ -250,10 +260,12 @@
     var anchor = closestAnchor(event.target);
     if (!anchor) return;
     var href = anchor.href || anchor.getAttribute('href') || '';
-    var eventName = storeEventFor(href);
-    if (!eventName) return;
-    gtag('event', eventName, {
-      link_url: href,
+    var store = storeEventFor(href);
+    if (!store) return;
+    // Ads imports these actions from GA4. Never dispatch a second conversion.
+    gtag('event', store.name, {
+      send_to: GA4_ID,
+      link_url: store.url,
       placement: placementFor(anchor),
       transport_type: 'beacon'
     });

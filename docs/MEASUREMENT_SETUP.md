@@ -52,6 +52,26 @@ adult test traffic only. No student measurement is required.
 | `app_store_click` | Click to the iOS App Store after consent | Secondary observation; not an installation |
 | `play_store_click` | Click to Google Play after consent | Secondary observation; not an installation |
 
+The GA4 configuration records page views. Do not queue a second manual page
+view. For visits, use the website property's Sessions metric. The ten-second
+event measures qualifying documents, so one session can include several.
+
+The two store events explicitly target the web stream. Only the Vizancia iOS
+and Android listings qualify. The custom link_url parameter contains a
+canonical listing URL. The actual button retains its campaign parameters.
+In GA4 Admin, open Custom definitions and look for an event-scoped dimension
+whose parameter is `placement`. If missing, create it as **Store button**.
+In Explore, filter Event name to the two store events and break Event count
+down by Store button and Session source / medium. The eight placements are
+`home_hero`, `home_download`, `parents_hero`, `parents_download`, `parents_sticky`,
+`homeschool_hero`, `homeschool_download` and `releases`. Earlier versions grouped
+both non-sticky buttons on each family page under one page label.
+
+Verify the website property under Google Ads links. Keep personalized
+advertising off. Check existing conversions before importing either click
+event as a secondary action. Avoid importing the generic outbound click or
+adding direct Ads click snippets, which could duplicate measurement.
+
 In GA4 **Admin → Events → Create event**, edit the existing
 `ads_conversion_engagement` definition for the website stream:
 

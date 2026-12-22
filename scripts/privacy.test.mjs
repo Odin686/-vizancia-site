@@ -105,7 +105,7 @@ function boot({ gpc = false, saved = null, savedAt = Date.now(), blocked = false
   window.addEventListener = (type, fn) => { (window.listeners[type] ||= []).push(fn); };
   const document = existing || makeDocument({ readyState, cookie });
   const navigator = { globalPrivacyControl: gpc };
-  vm.runInNewContext(code, { window, document, navigator, Date: ClockDate });
+  vm.runInNewContext(code, { window, document, navigator, Date: ClockDate, URL });
   const page = {
     window, document, storage, navigator,
     advance(ms) {
@@ -222,9 +222,55 @@ test('Accept loads the tag once and only then records store clicks', () => {
   click(page.document, other);
   const events = page.events();
   assert.equal(events.length, 2, 'non-store link pushes nothing');
-  assert.equal(JSON.stringify(events[0]), JSON.stringify(['event', 'app_store_click', { link_url: APPLE, placement: 'home_hero', transport_type: 'beacon' }]));
-  assert.equal(JSON.stringify(events[1]), JSON.stringify(['event', 'play_store_click', { link_url: PLAY, placement: 'home_download', transport_type: 'beacon' }]));
+  assert.equal(JSON.stringify(events[0]), JSON.stringify(['event', 'app_store_click', { send_to: 'G-Z5P9FY92DE', link_url: APPLE.split('?')[0], placement: 'home_hero', transport_type: 'beacon' }]));
+  assert.equal(JSON.stringify(events[1]), JSON.stringify(['event', 'play_store_click', { send_to: 'G-Z5P9FY92DE', link_url: PLAY.split('&')[0], placement: 'home_download', transport_type: 'beacon' }]));
   assert.equal(page.scripts().length, 1, 'tag is never injected twice');
+});
+
+test('every marketing store button sends one named click to the web stream after opt-in only', async () => {
+  const seen = new Set();
+  for (const file of ['index.html', 'about.html', 'releases.html', 'parents/index.html', 'homeschool/index.html']) {
+    const html = await readFile(file, 'utf8');
+    const pathname = '/' + file.replace(/index\.html$/, '');
+    const page = boot({ hostname: 'vizancia.com', pathname });
+    const buttons = [...html.matchAll(/<a\b[^>]*href="(https:\/\/(?:apps\.apple|play\.google)\.com\/[^"]+)"[^>]*>/g)]
+      .map(([tag, url]) => {
+        const placement = tag.match(/\bdata-placement="([a-z_]+)"/)?.[1];
+        assert.ok(placement, tag);
+        const name = url.includes('apps.apple.com') ? 'app_store_click' : 'play_store_click';
+        const key = name + '/' + placement;
+        assert.ok(!seen.has(key), 'Each store button needs its own placement: ' + key);
+        seen.add(key);
+        return { name, placement, image: page.addLink(url.replaceAll('&amp;', '&'), { placement }) };
+      });
+    for (const {image} of buttons) click(page.document, image);
+    assertNothingLoaded(page, pathname);
+    click(page.document, page.button('privacy-notice-accept'));
+    assert.equal(page.layer().filter(([cmd, id]) => cmd === 'config' && id === 'G-Z5P9FY92DE').length, 1);
+    page.advance(10000);
+    assert.deepEqual(Array.from(page.events(), e => e[1]), ['vizancia_engaged_visit']);
+    for (const {image, name, placement} of buttons) {
+      const before = page.events().length;
+      assert.equal(click(page.document, image).defaultPrevented, false);
+      assert.equal(page.events().length, before + 1);
+      const [, event, params] = page.events().at(-1);
+      assert.equal(event, name);
+      assert.equal(params.send_to, 'G-Z5P9FY92DE');
+      assert.equal(params.placement, placement);
+      assert.doesNotMatch(params.link_url, /referrer|ct=|utm_|#/);
+    }
+  }
+  assert.equal(seen.size, 16);
+});
+
+test('other listings, downloads and similar store URLs cannot count as Vizancia', () => {
+  const page = boot({ saved: true });
+  for (const href of [APPLE.replace('6759349861', '67593498612'), PLAY.replace('.app', '.other'),
+    PLAY.replace('/store/apps/details', '/books'), APPLE.replace('https:', 'http:'),
+    APPLE.replace('apps.apple.com', 'apps.apple.com.example.com'), 'not-a-link']) {
+    click(page.document, page.addLink(href));
+  }
+  assert.equal(page.events().length, 0);
 });
 
 test('placement falls back to the closest landmark id, then unknown', () => {

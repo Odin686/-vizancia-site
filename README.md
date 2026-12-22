@@ -25,8 +25,11 @@ Run `python3 scripts/build-ai-outlook.py` with the development packages in
 `scripts/requirements-pdf.txt`. The script uses the site fonts and links to
 sources in the same order as the corresponding articles. Review each page in
 `output/pdf/ai-literacy-outlook-2027.pdf` and check the sources before copying
-the PDF to `resources/`. Keep the forecast criteria dated and preserve the
-original benchmarks when adding actual results.
+the PDF to `resources/`. The December 22 revision replaces the initial forecasts with dated, sourced
+benchmarks. Compare future releases only after checking the definitions,
+survey populations and reference periods. Keep the source list and the
+article’s JSON-LD citations in the same order. Record any human review only
+after the reviewer has checked the primary records and final wording.
 
 ## Visual direction
 

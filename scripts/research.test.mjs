@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 
 const read = file => readFile(file, 'utf8');
 const hub = await read('resources/index.html');
@@ -53,7 +53,7 @@ test('five research articles form a complete reading path with cited sources and
   assert.equal(next, articles[0]);
 });
 
-test('the Hub and articles link the same downloadable outlook with explicit forecast criteria', async () => {
+test('the Hub and articles link the same downloadable outlook with sourced benchmarks', async () => {
   const name = 'ai-literacy-outlook-2027.pdf';
   const pdf = await readFile('resources/' + name);
   assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
@@ -61,6 +61,37 @@ test('the Hub and articles link the same downloadable outlook with explicit fore
     assert.ok((await read('resources/' + file)).includes('href="' + name + '" download'));
   }
   const forecasts = await read('resources/ai-predictions-2027.html');
-  assert.match(forecasts, /December 31, 2027/);
-  assert.match(forecasts, /untested/);
+  assert.match(forecasts, /Published benchmarks for 2027/);
+  assert.match(forecasts, /withdrew those predictions/);
+  assert.doesNotMatch(forecasts, /we predict|55%/i);
+});
+
+test('every Hub article and worksheet has traceable references matching its structured citations', async () => {
+  const files = (await readdir('resources')).filter(name => name.endsWith('.html') && name !== 'index.html');
+  assert.ok(files.length >= 15);
+  for (const file of files) {
+    const html = await read('resources/' + file);
+    const meta = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const links = [...html.matchAll(/<li id="source-(\d+)"><a href="([^"]+)"/g)];
+    const cites = new Set([...html.matchAll(/href="#source-(\d+)"/g)].map(m => m[1]));
+    assert.ok(links.length >= 2, file);
+    assert.deepEqual(links.map(m => m[2].replaceAll('&amp;', '&')), meta.citation, file);
+    assert.deepEqual(cites, new Set(links.map(m => m[1])), file);
+    assert.equal(links.length, cites.size, file);
+    for (const url of meta.citation) assert.equal(new URL(url).protocol, 'https:', file);
+    assert.ok(meta.dateModified >= meta.datePublished, file);
+    assert.ok(sitemap.includes('https://vizancia.com/resources/' + file + '</loc>'), file);
+    assert.match(html, /href="[^"]*editorial-policy.html"/, file);
+    assert.match(html, /Vizancia Incorporated/, file);
+    const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
+    assert.equal(ids.length, new Set(ids).size, file);
+    for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(id), file + '#' + id);
+  }
+});
+
+test('the verification guide uses real, traceable examples and domain-specific sources', async () => {
+  const guide = await read('resources/how-to-verify-ai-answers.html');
+  assert.match(guide, /www150\.statcan\.gc\.ca/);
+  assert.match(guide, /pewresearch\.org/);
+  assert.doesNotMatch(guide, /Journal of Youth Technology|Chen and Rivera/);
 });

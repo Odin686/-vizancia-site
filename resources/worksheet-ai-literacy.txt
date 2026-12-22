@@ -1,36 +1,33 @@
 VIZANCIA FAMILY AI CHECK-IN
+Vizancia Incorporated | Updated December 22, 2026
 
-Name: ________________________________    Date: __________________
+Name _________________________   Date ______________
+1. Pause
+What are we trying to learn? Which part will we do ourselves?
+Our goal
+__________________________________________________________
+We will not use AI for
+__________________________________________________________
 
-1. PAUSE
-What do we want AI to help with? What would be better handled by a person, book, teacher, or experiment?
-Our goal: ________________________________________________________________
-__________________________________________________________________________
+2. Protect
+Which private details could appear in a message or upload? Consider passwords, locations, photos and other people’s information. Describe the category only.
+Our family privacy rule
+__________________________________________________________
 
-We will not use AI for: __________________________________________________
-__________________________________________________________________________
+3. Probe
+What assumption could change the answer?
+Our checking question
+__________________________________________________________
 
-2. PROTECT
-Circle anything that should stay out of a chat:
-password · exact address · private image · health detail · someone else's name/story · school login · none of these
+4. Prove
+Which original source, person or independent test can help us check the claim?
+Our verification plan
+__________________________________________________________
 
-Our family privacy rule: __________________________________________________
-__________________________________________________________________________
+5. Reflect
+What did the learner decide? What did the evidence change? When would we ask an adult for help?
+Our reflection
+__________________________________________________________
 
-3. PROBE
-Write one question that asks a tool to explain its assumptions or uncertainty.
-Our checking question: ___________________________________________________
-__________________________________________________________________________
-
-4. PROVE
-What source, person, or real-world test will we use to check an important answer?
-Our verification plan: ____________________________________________________
-__________________________________________________________________________
-
-5. REFLECT
-What did the human contribute? What would we change next time? When would we stop using the tool?
-Our reflection: __________________________________________________________
-__________________________________________________________________________
-
-Remember: a confident answer is not the same as a verified answer. If a
-conversation feels unsafe, private, or upsetting, stop and involve a trusted adult.
+Complete privately. Keep passwords and identifying details out of your answers.
+Sources and scope at https://vizancia.com/resources/worksheet-ai-literacy.html#sources

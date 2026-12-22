@@ -94,16 +94,22 @@ def box(y, title, body, height=92):
     para(60, y+31, 492, body, 11, 15, INK, y+height-6)
 
 
-def sources(index, labels):
+def article_sources(index):
     slug = PAGES[index]
     html = (ROOT / "resources" / (slug+".html")).read_text()
     urls = re.findall(r'<li id="source-\d+"><a href="([^"]+)"', html)
+    return [unescape(url) for url in urls]
+
+
+def sources(index, labels):
+    slug = PAGES[index]
+    urls = article_sources(index)
     assert len(urls) >= len(labels)
     rule(678)
     label(44, 696, "SOURCES", 8.5, DIM)
     link(440, 696, "Read the article online", BASE+slug+".html", 9.2)
     for row, text in enumerate(labels):
-        link(44, 711+row*15, f"[{row+1}]  {text}", unescape(urls[row]), 8.8)
+        link(44, 711+row*15, f"[{row+1}]  {text}", urls[row], 8.8)
     c.showPage()
 
 
@@ -114,7 +120,7 @@ def cover():
         c.setLineWidth(8 if radius == 87 else 2)
         c.setStrokeColor(HexColor(colour))
         c.circle(576, H-225, radius, stroke=1)
-    rect(0, 353, W, 24, WHITE)
+    rect(0, 353, W, 32, WHITE)
     badge(True)
     label(568, 43, "RESEARCH BRIEFING     /     DECEMBER 2026", 9, SKY, right=True)
     label(44, 121, "AI literacy", 45, WHITE)
@@ -122,14 +128,14 @@ def cover():
     para(46, 213, 365, "What can a learner still do after closing the AI tool?", 20, 26, WHITE, 280)
     label(46, 321, "FIVE BRIEFS     /     ONE CLASSROOM EXERCISE", 9, SKY)
     label(44, 393, "Our recommendation", 17)
-    para(44, 407, 521, "Give learners two chances to show their work. First, ask them to explain a choice made with assistance. Then change one fact and let them try alone. The second answer reveals which parts of the first they understood.", 12, 17, INK, 468)
+    para(44, 407, 521, "Give learners two chances to show their work. First, ask them to explain a choice made with assistance. Then change one fact and let them try alone. Compare the reasoning in the two answers before deciding where a learner needs help.", 12, 17, INK, 468)
     rows = [
         ("02", "Adoption", "What a Canadian workplace survey can tell us"),
         ("03", "Decision-making", "What Anthropic and OpenAI learned about oversight"),
-        ("04", "2027 forecasts", "Three predictions with a date and a test"),
+        ("04", "2027 outlook", "Three benchmarks for interpreting future data"),
         ("05", "Education history", "A typist, a programmer and the problem of checking"),
         ("06", "Learning science", "Why a good assignment can be a weak signal"),
-        ("07", "Practice sheet", "Which route should the class take?"),
+        ("07", "Practice sheet", "What does a workplace survey actually measure?"),
     ]
     for i, (num, name, desc) in enumerate(rows):
         y = 492 + 32*i
@@ -139,17 +145,17 @@ def cover():
         label(207, y, desc, 10, INK, "Inter")
         c.linkRect("", "section"+str(i+2), (44, H-y-8, 568, H-y+15), thickness=0)
     rule(665)
-    para(44, 684, 510, "Vizancia Incorporated  /  December 22, 2026. AI assisted with research and drafting. Human editorial review is pending. Forecasts are Vizancia judgments. The linked sources report the underlying data.", 9.3, 13, DIM)
+    para(44, 684, 510, "Vizancia Incorporated  /  December 22, 2026. AI assisted with research and drafting. Human editorial review is pending. This edition replaces our earlier predictions with published benchmarks. The teaching recommendations are our own.", 9.3, 13, DIM)
     link(44, 747, "Visit the Learning Hub", BASE+"#research", 10)
     link(451, 747, "Editorial policy", "https://vizancia.com/editorial-policy.html", 10)
     c.showPage()
 
 
 def adoption():
-    page(2, "01    /    Adoption in Canada", "The same survey can describe a|daily user and a one-time visitor",
-         "A year of use fits into one survey answer. Before buying training or writing a school policy, ask which task people tried, how often they tried it and how they checked it.")
+    page(2, "01    /    Adoption in Canada", "Annual use tells us little about|how often people rely on AI",
+         "In March 2026, 35.9% of workers in the Canadian survey reported using generative AI at work in the prior year. Decisions about staff training require more detail about the frequency, purpose and quality of that use. [1]")
     label(44, 222, "Use of generative AI at work", 15.5)
-    para(44, 232, 512, "Share of workers aged 15 to 69 in Canada’s provinces reporting use in their main job or business in the prior 12 months, March 2026. Selected sectors and overall estimate. [1]", 10, 14, DIM)
+    para(44, 232, 512, "Workers aged 15 to 69 in Canada’s provinces. The survey asked about the respondent’s primary job or business over the preceding 12 months. Selected sectors and the overall estimate. [1]", 10, 14, DIM)
     for i, (name, value) in enumerate([("Professional, scientific and technical services", 65.6),
                                       ("Educational services", 53.0), ("All industries", 35.9),
                                       ("Accommodation and food services", 16.3)]):
@@ -161,23 +167,23 @@ def adoption():
     for pc in (0, 25, 50, 75, 100):
         label(273+2.46*pc-3, 411, str(pc)+"%", 8.5, DIM, "Inter")
     rule(429)
-    label(44, 456, "Why the headline matters", 13.5)
-    para(44, 466, 241, "An educational services employee can be a teacher or a payroll specialist. A person who tried a writing tool once counts alongside someone using it daily. The 53.0% figure cannot establish daily use by teachers.", 10.7, 15.2, limit=577)
+    label(44, 456, "Who is in the 53%?", 13.5)
+    para(44, 466, 241, "The survey classifies workers by industry. Educational services include a range of occupations. Both occasional and frequent use count. The 53.0% figure cannot establish daily use by teachers. [1]", 10.7, 15.2, limit=577)
     label(314, 456, "Who checks another source?", 13.5)
-    para(314, 466, 254, "Among 907 past-year generative AI users in CIRA’s 2026 panel of 2,000 adult Canadian internet users, 49% said often or always. Only 19% said always. These self-reports come from a different population and do not measure accuracy. [2]", 10.7, 15.2, limit=577)
-    box(581, "Put the finding to work", "Give a learner the headline “Half of teachers use AI every day.” Ask them to fix the occupation and the time period. Then ask what new survey question could support the original headline.", 84)
+    para(314, 466, 254, "In a 2026 Canadian panel of 2,000 adult internet users, CIRA asked 907 past-year generative AI users about verification. Of these, 49% said they often or always checked another source. This includes the 19% who said always. [2]", 10.7, 15.2, limit=577)
+    box(581, "Put the finding to work", "Ask which staff members use AI for which tasks. Then ask them to verify one claim against the original record. A survey can describe a reported habit. Observing a source check gives you a separate way to assess that skill.", 84)
     sources(0, ["Statistics Canada, Labour Force Survey supplement, March 2026. Released July 30, 2026.",
-                "CIRA, Internet Trends 2026, survey method and verification question, pp. 4 and 84."])
+                "The Strategic Counsel for CIRA, Trends in Internet Use and Attitudes, April 2026, PDF pp. 4, 68, 84."])
 
 
 def judgement():
     page(3, "02    /    Decisions and oversight", "An AI assistant can shape a decision|before it makes a recommendation",
-         "A recommendation depends on dozens of smaller choices. Two lab reports suggest practical questions for a reviewer. Who chose the measure? Can the person in charge explain that choice later?")
+         "Two lab studies point to questions a reviewer can ask before relying on an AI-assisted analysis. Who chose the measure? Can the person in charge explain that choice later?")
     for x, org, value, statement, context in [
             (44, "ANTHROPIC   /   INFLUENCE", "86%",
              "of analytical choices aligned with the preference assigned to Claude Code. [1]",
-             "Fifty analysts used the tool on fictional farm data. Researchers varied the assistant’s preference across four decisions. On the outcome measure alone, agreement reached 92%."),
-            (315, "OPENAI   /   RECALL", "45%",
+             "Of 61 participants, 50 used the tool for a simulated farm study. The researchers randomly steered the assistant on four choices. Agreement on the outcome measure alone reached 92%."),
+            (315, "OPENAI   /   COMPREHENSION", "45%",
              "of attempted questions about recent agent decisions were answered correctly. [2]",
              "Across 540 questions, 94 OpenAI researchers attempted 266 after skips, uncertainty and confusion were excluded. A later answer depends partly on memory.")]:
         rect(x, 210, 253, 226, LIGHT)
@@ -186,59 +192,59 @@ def judgement():
         para(x+14, 292, 224, "<b>"+statement+"</b>", 10.5, 14, INK, 340)
         para(x+14, 343, 224, context, 10.1, 13.8, DIM, 433)
     para(44, 451, 523, "<b>Limit.</b> Anthropic deliberately steered the tool. OpenAI sampled its own researchers. The percentages measure different outcomes, so they cannot rank the two systems.", 10.8, 15, INK, 492)
-    label(44, 515, "Give a student one grant to award", 15)
-    para(44, 527, 518, "In a fictional school, Art recruited 40 students and 10 returned. Robotics recruited 20 and 15 returned. Give the grant to Art for reach. Choose Robotics for return rate, 75% against 25%. A perfectly accurate count can answer the wrong question.", 11.2, 15.3, limit=580)
+    label(44, 515, "Which measure fits the decision?", 15)
+    para(44, 527, 518, "Anthropic’s analysts could assess crop output per hectare or per unit of operating cost. The first measure describes land productivity. The second relates output to spending. A reviewer needs to know which objective the cooperative values before endorsing a recommendation. [1]", 11.2, 15.3, limit=580)
     box(593, "Ask for a decision note", "Before seeing a suggestion, write down the goal. After seeing it, record the measure, the alternative and one fact that would reverse the decision.", 72)
     sources(1, ["Anthropic, How AI agents shape experts’ judgment calls, October 27, 2026.",
                 "OpenAI, Staying in the loop, December 18, 2026."])
 
 
 def outlook():
-    page(4, "03    /    2027 outlook", "Three predictions we can put|to a test in 2027",
-         "These are Vizancia judgments as of December 22, 2026. Each threshold is a prediction we chose. The research organisations supply the benchmarks. The populations differ across rows.")
-    for i, (region, base, forecast, text) in enumerate([
-            ("CANADA   /   BUSINESSES   [1]", "25.2% planned", "Above 25.2% actual use",
-             "Q3 2026 plans cover AI use to make goods or deliver services over the next year. We expect Q2 2027 past-year use to exceed that share as familiar software adds AI. Costs could slow uptake. These windows differ and the survey does not follow individual firms."),
-            ("UK   /   UNDERGRADUATES   [2]", "48% agreed", "At least 55% agree",
-             "HEPI’s 2026 survey of 1,054 full-time UK undergraduates asked if staff helped develop career AI skills. We expect more visible practice in assessed work. Score with the same 2027 question, excluding unsure and inapplicable responses. This measures perceptions."),
-            ("EU   /   ENTERPRISES USING AI   [3]", "40.0% vs 41.2%", "Administration takes the lead",
-             "In 2026, administration or management trailed marketing or sales by 1.2 points. Shared tasks like writing minutes could close the gap. A tie in 2027 misses. Eurostat covers selected sectors with at least ten people employed. Respondents can choose both uses.")]):
+    page(4, "03    /    2027 outlook", "Three benchmarks for assessing|AI adoption in 2027",
+         "The surveys below describe intentions, perceptions and reported uses. Each answers a distinct question. Compare a future result with its own baseline only after checking the population, period and wording.")
+    for i, (region, base, measure, text) in enumerate([
+            ("CANADA   /   BUSINESSES   [1]", "25.2%", "Planned use over the next year",
+             "In the third quarter of 2026, 25.2% of businesses intended to use AI in production or service delivery within a year. The corresponding figure in 2025 was 14.5%. A future survey of actual use would answer a different question. Separate estimates cannot show whether individual businesses followed through."),
+            ("UK   /   UNDERGRADUATES   [2]", "48%", "Perceived career preparation",
+             "HEPI surveyed 1,054 full-time students in December 2025 through Savanta. Of those answering the relevant question, 48% agreed that teaching staff helped them build AI skills for work. The calculation excludes unsure and inapplicable answers. Assess practical skills separately."),
+            ("EU   /   ENTERPRISES USING AI   [3]", "41.2% and 40.0%", "Business functions using AI",
+             "In 2026, 41.2% of AI users reported marketing or sales uses. The share for administration or management was 40.0%. Enterprises could name several uses. Eurostat covers selected sectors and enterprises with at least ten people employed. These shares do not measure spending or time saved.")]):
         y = 210+122*i
         rule(y)
         label(44, y+21, region, 9, BLUE)
         label(44, y+47, base, 14)
-        label(247, y+47, forecast, 14, TEAL)
+        label(218, y+47, measure, 14, TEAL)
         para(44, y+56, 520, text, 10.6, 14.3, INK, y+120)
-    box(583, "How to score on December 31, 2027", "Use the first comparable release available by the deadline. Call a miss when the result falls short. Mark a forecast untested if the result is unavailable or the question, population or definition has changed materially.", 86)
+    box(583, "How to use the next release", "Check the exact question and who answered it. Record any change in coverage or definitions. If the measure has changed, present the results separately. This edition withdraws the earlier predictions because these sources do not establish future outcomes.", 86)
     sources(2, ["Statistics Canada, Analysis on planned use of AI by businesses, Q3 2026, Table 1.",
                 "HEPI, Student Generative AI Survey 2026, Figure 21. Fieldwork in December 2025.",
                 "Eurostat, Use of artificial intelligence in enterprises, 2026 data, Figure 5."])
 
 
 def history():
-    page(5, "04    /    Education history", "The best drill starts with a result|that looks right",
+    page(5, "04    /    Education history", "How typing and programming courses|taught students to check their work",
          "A perfect copy can contain a bad instruction. A working program can fail on a second input. Both lessons are useful when a fluent AI summary changes a fact.")
     rect(73, 232, 1.5, 267, LINE)
     for i, (when, title, detail) in enumerate([
             ("1959", "A proofreading lesson in Georgia",
-             "A typewriting manual asks teachers to look for contradictions. A letter sends the reader to page 96 of a 64-page booklet. Even a flawless copy should be queried. A partner can check the wording, but someone also has to inspect the booklet. [1]"),
+             "A Georgia teaching guide gives a striking example. A booklet contains only 64 pages, yet a reader is directed to page 96. A second reader can confirm that the instruction was copied accurately. Checking the booklet itself exposes the error. [1]"),
             ("1967", "A programming assignment at Dartmouth",
-             "A BASIC assignment uses polygons inside a circle to approximate pi. Students move from 6 to 12 to 24 sides and use a test routine. A familiar-looking printout is only the first check. Double the side count. How does each side change? [2]"),
+             "The BASIC assignment PIE asks students to approximate pi. One exercise follows a sequence of polygons with 6, 12 and 24 sides. Students submit a program listing, an example run and the result of a test. Each item gives the instructor different evidence. [2]"),
             ("Today", "A two-person check for AI writing",
-             "Our adaptation begins with the original notice. One reader marks every added commitment in the summary. The other changes one detail in the source. Predict the exact edit the summary needs and look for changes that have no justification.")]):
+             "Our adaptation starts with the source. Ask one reader to trace a summary to a particular passage. Ask a second reader to check what the passage establishes. For a calculation, predict the effect of a changed input before running it again.")]):
         y = 216 + i*118
         rect(44, y, 61, 29, BLUE if i<2 else TEAL)
         label(55, y+19, when, 11, WHITE)
         label(122, y+18, title, 14)
         para(122, y+29, 446, detail, 11.1, 15.4, INK, y+111)
-    box(565, "Try it with the owl walk", "A fictional notice says the walk starts this Friday at 7 p.m. at the east gate if the trail is dry. A summary promises a walk every Friday, rain or shine. Restore the single date and the weather condition. If the organiser later moves the meeting to the west gate, only the location should change.", 100)
-    sources(3, ["Georgia Department of Education, A Guide for the Improvement of Typewriting Instruction, 1959.",
-                "Dartmouth College, computing report, 1967, Appendix III, BASIC assignments."])
+    box(565, "What these examples establish", "The original documents describe teaching practices in two settings. They do not measure how well the practices transfer to AI literacy. To evaluate a lesson, ask learners to apply the same check to a new source and explain their reasoning without the original example.", 100)
+    sources(3, ["Georgia Division of Vocational Education Service, typewriting guide, 1959, Proofreading, section II.",
+                "Kemeny and Kurtz, The Dartmouth Time-Sharing Computing System, June 1967, Appendix III, PDF p. 58."])
 
 
 def learning():
     page(6, "05    /    Learning science", "Strong practice scores can hide|a weak independent result",
-         "In a Turkish high school in autumn 2023, nearly 1,000 students in grades 9 to 11 took part in a math experiment. Classes were randomly assigned to different ways of practising. [1]")
+         "In a Turkish high school in autumn 2023, nearly 1,000 students in grades 9 to 11 took part in a math experiment. The randomised study tested students without assistance in the same session. [1]")
     label(44, 226, "Average performance relative to the group without AI", 14)
     rect(44, 245, 524, 35, NAVY)
     for x, head in [(55, "Tool during practice"), (252, "Practice"), (370, "Later exam without AI")]:
@@ -254,35 +260,36 @@ def learning():
     rule(366)
     para(44, 378, 524, "Bastani et al., Table 1. The 17% relative exam gap was 5.4 percentage points. Each column uses its own comparison group mean. Subtracting columns cannot tell us how far any student fell. [1]", 9.8, 13.7, DIM, 422)
     label(44, 453, "Separate the work from what the learner can explain", 14)
-    para(44, 464, 521, "The tutor used teacher-supplied hints and solutions. Its practice advantage did not translate into a clear exam gain. This experiment concerned two tools in one school and one subject. It cannot settle the effects of all AI tutoring.", 11.2, 15.4, limit=519)
-    para(44, 522, 521, "A separate OpenAI and Bocconi study of 1,053 first-year students found an estimated 0.86-point advantage for ChatGPT alone on a five-point marketing task measure. That finding describes the submission. Independent learning needs its own test. [2]", 11.2, 15.4, limit=585)
-    box(580, "Try a second problem a week later", "Alternate a worked example with independent practice. Later, change the setting and ask for an explanation without the example. The next page gives a ready-to-use task. [3]", 86)
+    para(44, 464, 521, "The tutor used guidance and solutions prepared by teachers. Its practice advantage did not translate into a clear exam gain. This study addresses two tools in one school. It cannot tell us what students retained months later. [1]", 11.2, 15.4, limit=519)
+    para(44, 522, 521, "In a study of 1,053 first-year students, researchers estimated a 0.86-point advantage for ChatGPT alone on a five-point marketing task scale. The estimate fell after accounting for features of the text. The study evaluated the submission. [2]", 11.2, 15.4, limit=585)
+    box(580, "Assess the same skill independently", "Alternate a worked example with independent practice. Later, change the setting and ask for an explanation without the example. Page 7 provides a task using published data. [3]", 86)
     sources(4, ["Bastani et al., Generative AI without guardrails can harm learning, PNAS, 2025, Table 1.",
-                "OpenAI and Bocconi researchers, university marketing experiment, 2026, pp. 2-3.",
+                "Asirvatham et al., Training novices to think, or giving them LLMs? August 2026, PDF pp. 4, 8 and 12.",
                 "US Institute of Education Sciences, practice guide on organising instruction, recommendations 1 and 2."])
 
 
 def worksheet():
-    page(7, "06    /    Classroom exercise", "Which route should the class take?|A ten-minute check on AI advice",
-         "Use a pencil and the fictional timetable below. The class has to reach the museum by 9:20 a.m. The teacher also wants the shortest journey among routes that arrive on time.")
+    page(7, "06    /    Classroom exercise", "Can a workplace survey tell us|how often teachers use AI?",
+         "Use the published figures below to check a claim about schools. The data cover workers aged 15 to 69 in Canada’s provinces. The March 2026 survey asked about generative AI use in each person’s primary job or business over the prior year. [1]")
     rect(44, 214, 524, 35, NAVY)
-    for x, name in [(57, "Bus"), (185, "Leaves school"), (364, "Arrives at museum")]:
-        label(x, 236, name, 11, WHITE)
-    for i, row in enumerate([("A", "8:50 a.m.", "9:15 a.m."), ("B", "9:05 a.m.", "9:25 a.m.")]):
+    label(57, 236, "Industry group", 11, WHITE)
+    label(548, 236, "Workers reporting use", 11, WHITE, right=True)
+    for i, (name, value) in enumerate([("All industries", "35.9%"), ("Educational services", "53.0%")]):
         y = 274+37*i
-        for x, item in zip([57, 185, 364], row):
-            label(x, y, item, 11.5)
+        label(57, y, name, 11.5)
+        label(548, y, value, 11.5, TEAL, right=True)
         rule(y+12)
-    box(341, "A simulated AI recommendation", "“Choose bus B. It takes just 20 minutes, so the class will get there in time.”", 60)
-    for i, prompt in enumerate(["1. Which part of that advice is accurate? Show how you checked it.",
-                                "2. Which route meets the teacher’s rule? Explain the decision in one sentence.",
-                                "3. The museum moves the deadline to 9:30 a.m. Which route wins now? Why?"]):
-        label(44, 431+61*i, prompt, 11.4)
-        rule(467+i*61)
-    label(44, 619, "Fold this section under until you finish", 9.5, BLUE)
-    rule(630, colour=BLUE)
-    para(44, 642, 521, "<b>Answer key.</b> B takes 20 minutes, five fewer than A. For a 9:20 deadline, only A arrives on time. When the deadline moves to 9:30, both qualify and B is faster. Award one point for each explanation that names the relevant time or rule.", 11.2, 15.3, limit=697)
-    link(44, 726, "Get the free four-lesson Evidence to Action classroom packet", "https://vizancia.com/teachers/", 10)
+    link(44, 348, "[1] Statistics Canada, July 30, 2026. See the industry breakdown and note to readers.",
+         article_sources(0)[0], 9.2)
+    for i, prompt in enumerate(["1. Who is counted in the second row? What time period does it cover?",
+                                "2. How many percentage points separate the two estimates?",
+                                "3. Which two additional details would you need to describe daily use by teachers?"]):
+        label(44, 389+68*i, prompt, 11)
+        rule(429+i*68)
+    label(44, 599, "Fold this section under until you finish", 9.5, BLUE)
+    rule(609, colour=BLUE)
+    para(44, 621, 521, "<b>Answer key.</b> The second row covers workers in educational services across occupations. It counts use at any point in the prior 12 months. The difference is 17.1 percentage points (53.0 minus 35.9). To measure daily use by teachers, we need occupation and frequency. Both estimates include education workers, so the difference is not a comparison with all other industries.", 11, 15.3, limit=710)
+    link(44, 727, "Open the full Canadian adoption article", BASE + PAGES[0] + ".html", 10)
     c.showPage()
 
 

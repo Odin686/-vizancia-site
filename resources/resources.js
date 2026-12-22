@@ -12,18 +12,53 @@
     updateProgress();
   }
 
-  var filters=document.querySelectorAll('[data-resource-filter]');
-  var cards=document.querySelectorAll('[data-resource-card]');
-  filters.forEach(function(button){
-    button.addEventListener('click',function(){
-      var filter=button.dataset.resourceFilter;
-      filters.forEach(function(item){item.setAttribute('aria-pressed',String(item===button));});
-      cards.forEach(function(card){
-        var topics=(card.dataset.topics||'').split(' ');
-        card.hidden=filter!=='all'&&topics.indexOf(filter)===-1;
-      });
+  // Navigation stays visible when scripts are disabled.
+  const menu = document.getElementById('proMenu');
+  const nav = document.getElementById('proNav');
+  if (menu && nav) {
+    document.documentElement.classList.add('js');
+    function showMenu(open) {
+      menu.setAttribute('aria-expanded', String(open));
+      menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      nav.classList.toggle('open', open);
+    }
+    menu.addEventListener('click', () => showMenu(menu.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('click', () => showMenu(false));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+        showMenu(false);
+        menu.focus();
+      }
     });
-  });
+  }
+
+  const filters = document.querySelectorAll('[data-resource-filter]');
+  if (filters.length) {
+    const cards = document.querySelectorAll('[data-resource-card]');
+    function showTopic(topic) {
+      filters.forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.resourceFilter === topic));
+      });
+      cards.forEach(card => {
+        card.hidden = topic !== 'all' && !card.dataset.topics.split(' ').includes(topic);
+      });
+    }
+    function matchAnchor() {
+      showTopic(location.hash === '#research' ? 'research' : 'all');
+    }
+    filters.forEach(button => button.addEventListener('click', () => {
+      const topic = button.dataset.resourceFilter;
+      showTopic(topic);
+      // Keep the research deep link shareable without jumping as filters change.
+      if (topic === 'research' || location.hash === '#research') {
+        const url = new URL(location.href);
+        url.hash = topic === 'research' ? 'research' : '';
+        history.replaceState(history.state, '', url);
+      }
+    }));
+    window.addEventListener('hashchange', matchAnchor);
+    matchAnchor();
+  }
 
   var tocLinks=document.querySelectorAll('.article-toc a');
   var headings=document.querySelectorAll('.article-body h2[id]');

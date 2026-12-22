@@ -23,10 +23,10 @@
   <meta name="twitter:image" content="https://vizancia.com/assets/og-home-v2.png">
   <meta name="theme-color" content="#10213f">
   <link rel="canonical" href="https://vizancia.com/">
-  <link rel="icon" href="/assets/app-icon.png" type="image/png" sizes="any">
-  <link rel="apple-touch-icon" href="/assets/app-icon.png">
+  <link rel="icon" href="/assets/apple-touch-icon.png" type="image/png" sizes="180x180">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/pro-pages.css?v=5">
-  <link rel="stylesheet" href="assets/home.css?v=12">
+  <link rel="stylesheet" href="assets/home.css?v=13">
   <link rel="stylesheet" href="assets/privacy-consent.css?v=6">
   <script type="application/ld+json">
   {
@@ -93,7 +93,10 @@
     <section class="home-hero">
       <div class="pro-container home-hero-grid">
         <div class="reveal">
-          <p class="pro-kicker">Practical AI literacy</p>
+          <div class="hero-intro">
+            <p class="pro-kicker">Practical AI literacy</p>
+            <a class="question-jump" href="#sample">Try a question <span aria-hidden="true">↓</span></a>
+          </div>
           <h1 class="home-title"><span class="home-title-line">Understand AI.</span><span class="home-title-line home-title-accent">Think for yourself.</span></h1>
           <p class="home-lede">Help learners question AI answers, follow the evidence, and explain their decisions. Start with a ready-to-teach classroom activity, then explore short lessons, games, and the AI Campus.</p>
           <div class="home-hero-actions">
@@ -164,7 +167,7 @@
             <div class="sample-point"><span>3</span><div><strong>Explain why</strong><p>Feedback connects the answer to a reusable habit.</p></div></div>
           </div>
         </div>
-        <div class="quiz-card reveal">
+        <div class="quiz-card reveal" id="sample" tabindex="-1">
           <fieldset>
             <legend>An AI tool provides a confident statistic with no source. What is the strongest next step?</legend>
             <div class="quiz-options">
@@ -174,6 +177,7 @@
             </div>
           </fieldset>
           <div class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite">Choose an answer to see the reasoning.</div>
+          <a class="quiz-next" id="quizNext" hidden></a>
         </div>
       </div>
     </section>
@@ -319,6 +323,7 @@
           <a class="resource-teaser reveal" href="resources/ai-safety-for-families.html"><small>Safety and privacy</small><h3>Create a safer family AI routine</h3><p>Match supervision to risk and prepare a clear response for unsafe or upsetting output.</p><b>Read the safety guide →</b></a>
           <a class="resource-teaser reveal" href="resources/homeschool-ai-lesson-plan.html"><small>Lesson plan</small><h3>Teach AI literacy over four weeks</h3><p>A flexible sequence of discussion, experimentation, verification, and reflection.</p><b>Open the lesson plan →</b></a>
         </div>
+        <a class="research-jump" href="resources/#research">Explore the research and 2027 outlook <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
@@ -340,7 +345,7 @@
         </div>
       </div>
     </section>
-    <section class="home-section white" id="download">
+    <section class="home-section white" id="download" tabindex="-1">
       <div class="pro-container">
         <div class="download-panel reveal">
           <div><p class="pro-kicker">Start with five minutes</p><h2>Build one useful AI habit today.</h2><p>Vizancia is free to download. Current lessons and games are included at no cost.</p></div>
@@ -389,6 +394,7 @@
       }
     });
 
+    const quizNext = document.getElementById('quizNext');
     const feedback = document.getElementById('quizFeedback');
     document.querySelectorAll('.quiz-option').forEach(option => option.addEventListener('click', () => {
       document.querySelectorAll('.quiz-option').forEach(button => {
@@ -401,6 +407,9 @@
       feedback.innerHTML = correct
         ? '<strong>That’s the strongest response.</strong> Confidence is a writing style, not evidence. A reliable and current source is the better check.'
         : '<strong>Take another look.</strong> Repetition or confident wording does not verify a claim. Find a reliable, current source that can support or correct it.';
+      quizNext.href = correct ? '#download' : 'resources/how-to-verify-ai-answers.html';
+      quizNext.textContent = correct ? 'Keep practising in the app →' : 'See a worked example →';
+      quizNext.hidden = false;
     }));
 
     if ('IntersectionObserver' in window) {

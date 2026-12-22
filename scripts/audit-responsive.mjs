@@ -139,6 +139,43 @@ function auditPage() {
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     if (visible(nav) || menu.getAttribute('aria-expanded') !== 'false') navigationIssues.push('Escape did not close navigation');
   }
+  if (document.querySelector('.home-page #sample')) {
+    const next = document.getElementById('quizNext');
+    if (!next?.hidden) navigationIssues.push('the sample must start without a recommendation');
+    for (const answer of ['incorrect', 'correct', 'incorrect']) {
+      const choice = document.querySelector('[data-answer="' + answer + '"]');
+      choice?.click();
+      const href = answer === 'correct' ? '#download' : 'resources/how-to-verify-ai-answers.html';
+      if (!next || !visible(next) || next.getAttribute('href') !== href ||
+          choice?.getAttribute('aria-pressed') !== 'true' ||
+          document.querySelectorAll('.quiz-option[aria-pressed="true"]').length !== 1) {
+        navigationIssues.push('sample feedback failed for ' + answer);
+      }
+    }
+  }
+  if (document.body.classList.contains('hub')) {
+    const cards = [...document.querySelectorAll('[data-resource-card]')];
+    for (const button of document.querySelectorAll('[data-resource-filter]')) {
+      const topic = button.dataset.resourceFilter;
+      button.click();
+      if (button.getAttribute('aria-pressed') !== 'true' ||
+          !cards.some(visible) ||
+          cards.some(card => visible(card) !== (topic === 'all' || card.dataset.topics.split(' ').includes(topic))) ||
+          (location.hash === '#research') !== (topic === 'research')) {
+        navigationIssues.push('Learning Hub filter failed for ' + topic);
+      }
+    }
+    document.querySelector('[data-resource-filter="all"]')?.click();
+  }
+  if (document.body.classList.contains('insight')) {
+    for (const answer of document.querySelectorAll('.exercise details')) {
+      const toggle = answer.querySelector('summary');
+      toggle.click();
+      if (!answer.open || !visible(answer.querySelector('p'))) navigationIssues.push('exercise did not open');
+      toggle.click();
+      if (answer.open) navigationIssues.push('exercise did not close');
+    }
+  }
   if (document.body.classList.contains('teachers')) {
     const book = document.querySelector('.preview .book');
     const [previous, next] = document.querySelectorAll('.preview button');
